@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "note": "First draft. Macro topics from PROJECT_CONTEXT.md section 7.3, plus 'reinsurance' and macro topics for the non-Solvency II frameworks present in the archive. 'generic' topics are never chosen as primary topic when a specific topic has enough evidence. 'parent': a sub-module macro topic (e.g. Market Risk) implies its parent (SCR).",
+  "note": "First draft. Macro topics of the original project design, plus 'reinsurance' and macro topics for the non-Solvency II frameworks present in the archive. 'generic' topics are never chosen as primary topic when a specific topic has enough evidence. 'parent': a sub-module macro topic (e.g. Market Risk) implies its parent (SCR).",
   "pillars": [
     "Pillar I",
     "Pillar II",

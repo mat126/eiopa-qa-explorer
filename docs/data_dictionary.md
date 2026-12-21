@@ -49,6 +49,7 @@ Multi-valued fields are JSON lists (joined with `; ` in the Excel export).
 | `status_detected` | D | `answered`, `rejected`, `partially_rejected`, `no_answer` |
 | `rejection_reasons` | D | `already_answered_qa`, `clear_from_rules`, `out_of_scope`, `bespoke_advice`, `unclear`, `other` |
 | `status_evidence` | D | Field and offsets of the rejection sentence |
+| `rejected_with_explanation` | D | Rejected, but the answer explains the point anyway ("EIOPA confirms that ...") |
 | `answer_date_reliable` | D | False for the 2019 bulk migration (see `settings.json`) |
 
 ## Technical references (with evidence)
@@ -79,10 +80,10 @@ Multi-valued fields are JSON lists (joined with `; ` in the Excel export).
 | `implied_topics` | Parents added because a sub-module is assigned (SCR for Market Risk) |
 | `subtopics` | Subtopics from the mappings and keywords |
 | `topic_scores` | Score per macro topic (noisy-OR of the evidence) |
-| `classification_method` | Methods behind the primary topic: `official_topic`, `regulation`, `template_field`, `template_text`, `article_field`, `article_text`, `validation_rule`, `taxonomy_version`, `keywords`, `manual` |
+| `classification_method` | Methods behind the primary topic: `official_topic`, `regulation`, `template_field`, `template_text`, `article_field`, `article_text`, `validation_rule`, `taxonomy_version`, `keywords`, precedence rules (`validation_question`, `xbrl_question`, `reporting_mechanics`, `group_question`), `manual` |
 | `classification_score` | Score of the primary topic |
 | `classification_evidence` | Every piece of evidence: method, weight, detail |
-| `review_required` | Score below `review_below` or no evidence |
+| `review_required` | Score below `review_below`, no evidence, or a generic topic supported only by the regulation |
 | `pillar` | From the regulation when it defines it (reporting ITS -> Pillar III), otherwise from the primary topic |
 | `keywords` | Dictionary terms found |
 | `overrides_applied`, `review_notes` | Manual corrections |

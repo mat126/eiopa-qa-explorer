@@ -1,13 +1,12 @@
 {
-  "version": "0.1.0",
-  "note": "Rules to derive the status of a Q&A from the text of the EIOPA answer. Regular expressions are case-insensitive. The derived status is not the official status: it is shown as 'detected'. A Q&A is 'partially_rejected' when the rejection concerns only one part of it (one rejection sentence mentioning 'first/second question', or a rejection followed by 'however').",
+  "version": "0.2.0",
+  "note": "Rules to derive the status of a Q&A from the text of the EIOPA answer. Regular expressions are case-insensitive. The derived status is not the official status: it is shown as 'detected'. 'partially_rejected' = one part of the question rejected and another answered. A rejection followed by an explanation ('However, EIOPA confirms...') stays 'rejected' and sets rejected_with_explanation.",
   "rejected": [
     "\\b(?:question|questions|q&a|q&as)\\s+(?:has|have|is|are|was|were|can)\\s+(?:been\\s+|be\\s+)?(?:therefore\\s+)?rejected\\b",
     "\\b(?:this|it|part)\\s+(?:also\\s+)?(?:has|have)\\s+(?:also\\s+)?been\\s+rejected\\b"
   ],
   "partial": [
-    "\\b(?:first|second|third)\\s+(?:part\\s+of\\s+the\\s+)?(?:question|part)\\b[^.]{0,40}\\brejected\\b",
-    "\\brejected\\b[^.]{0,80}\\bhowever\\b"
+    "\\b(?:first|second|third)\\s+(?:part\\s+of\\s+the\\s+)?(?:question|part)\\b[^.]{0,40}\\brejected\\b"
   ],
   "reasons": [
     {
@@ -35,5 +34,7 @@
       "label": "Already clear from the legal text or instructions",
       "pattern": "already\\s+(?:sufficiently\\s+)?(?:explained|addressed|clarified|set\\s+out|clear)|sufficiently\\s+clear\\s+from|can\\s+be\\s+found|clear\\s+from|clearly\\s+(?:specified|mentions|set)|directly\\s+derived|seeking\\s+confirmation|of\\s+general\\s+nature|monthly\\s+rfr\\s+publication"
     }
-  ]
+  ],
+  "partial_after": "\\bhowever\\b|unofficial answer|\\bEIOPA confirms\\b",
+  "partial_after_window": 600
 }

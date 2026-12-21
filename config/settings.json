@@ -1,6 +1,6 @@
 {
-  "pipeline_version": "0.1.1",
-  "classification_version": "0.1.0",
+  "pipeline_version": "0.2.0",
+  "classification_version": "0.2.0",
   "source": {
     "name": "EIOPA Q&A on regulation",
     "download_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en",
@@ -39,10 +39,39 @@
       "article_field": 0.85,
       "article_text_question": 0.6,
       "validation_rule_detected": 0.8,
-      "taxonomy_version_detected": 0.7
+      "taxonomy_version_detected": 0.45
     },
     "secondary_min_score": 0.5,
-    "review_below": 0.6
+    "review_below": 0.6,
+    "precedence_note": "Rules of docs/annotation_guide.md that decide the primary topic before the scores. Checked in order on question + background; the first that fires gives the primary topic. Applied only to Solvency II Q&As: other frameworks keep their own topic (rule 9).",
+    "precedence": [
+      {
+        "macro": "data_quality",
+        "method": "validation_question",
+        "weight": 0.97,
+        "pattern": "\\bvalidations?\\b|\\b(?:BV|EV)\\s?-?\\d{2,4}",
+        "needs_validation_rule": true
+      },
+      {
+        "macro": "taxonomy_xbrl",
+        "method": "xbrl_question",
+        "weight": 0.95,
+        "pattern": "\\bXBRL\\b|filing (?:rules?|manual)|instance (?:documents?|files?)|\\bDPM\\b|\\bpure\\b[^.]{0,20}\\bmetric"
+      },
+      {
+        "macro": "reporting",
+        "method": "reporting_mechanics",
+        "weight": 0.95,
+        "pattern": "(?:reporting|templates?|submission|QRTs?)[^.]{0,30}\\bexempt|\\bexempt[^.]{0,40}(?:reporting|templates?|submission|QRTs?)|\\bS\\.01\\.0[12]|semi-annual|not (?:to )?be reported|reporting (?:deadlines?|frequency)|first (?:submission|reporting)"
+      },
+      {
+        "macro": "group_solvency",
+        "method": "group_question",
+        "weight": 0.95,
+        "pattern": "group[- ](?:level|SCR|solvency|own[- ]funds|supervisor)|at (?:the )?group|consolidated (?:group|method|data)|\\bmethod [12]\\b|deduction and aggregation|intra-group|\\bIGTs?\\b"
+      }
+    ],
+    "generic_override_min": 0.3
   },
   "search": {
     "bm25": {

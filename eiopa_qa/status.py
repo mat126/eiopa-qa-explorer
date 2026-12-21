@@ -15,22 +15,29 @@ class StatusDetector:
         self.rejected = [re.compile(p, re.IGNORECASE) for p in rules["rejected"]]
         self.partial = [re.compile(p, re.IGNORECASE) for p in rules["partial"]]
         self.reasons = [(r["id"], re.compile(r["pattern"], re.IGNORECASE)) for r in rules["reasons"]]
+        self.partial_after = re.compile(rules["partial_after"], re.IGNORECASE) if rules.get("partial_after") else None
+        self.partial_window = int(rules.get("partial_after_window", 600))
         self.reason_labels = {r["id"]: r["label"] for r in rules["reasons"]}
 
     def detect(self, answer: str) -> dict:
         """Status of the answer: 'answered', 'rejected', 'partially_rejected' or 'no_answer'."""
         if not answer.strip():
-            return {"status_detected": "no_answer", "rejection_reasons": [], "status_evidence": None}
+            return {"status_detected": "no_answer", "rejection_reasons": [], "status_evidence": None,
+                    "rejected_with_explanation": False}
         match = None
         for rx in self.rejected:
             match = rx.search(answer)
             if match:
                 break
         if not match:
-            return {"status_detected": "answered", "rejection_reasons": [], "status_evidence": None}
+            return {"status_detected": "answered", "rejection_reasons": [], "status_evidence": None,
+                    "rejected_with_explanation": False}
         n_rejections = sum(len(rx.findall(answer)) for rx in self.rejected)
         # 'first question rejected' + 'second question rejected' = the whole Q&A is rejected
         partial = n_rejections == 1 and any(rx.search(answer) for rx in self.partial)
+        # 'rejected ... However, EIOPA confirms that ...': rejected, but explained anyway
+        explained = bool(self.partial_after and self.partial_after.search(
+            answer, match.end(), match.end() + self.partial_window))
         # The reason is looked for in the sentence of the rejection and in the next one
         window = answer[max(0, match.start() - 200): match.end() + 400]
         reasons = [rid for rid, rx in self.reasons if rx.search(window)]
@@ -38,6 +45,7 @@ class StatusDetector:
             "status_detected": "partially_rejected" if partial else "rejected",
             "rejection_reasons": reasons or ["other"],
             "status_evidence": {"field": "answer", "start": match.start(), "end": match.end()},
+            "rejected_with_explanation": explained and not partial,
         }
 
 

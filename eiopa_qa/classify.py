@@ -47,6 +47,9 @@ class Classifier:
         self.template_map = tm["templates"]
         self.prefix_norm = tm.get("normalize_prefix", {})
         self.article_map = cfg.article_mapping["acts"]
+        c = cfg.settings["classification"]
+        self.precedence = [dict(r, rx=re.compile(r["pattern"], re.IGNORECASE)) for r in c.get("precedence", [])]
+        self.generic_override_min = c.get("generic_override_min", 1.01)
         # keywords: macro -> list of (term, compiled, subtopic or None)
         self.keywords = {}
         for mid, kw in cfg.keywords["macros"].items():
@@ -157,6 +160,20 @@ class Classifier:
             add("taxonomy_xbrl", "taxonomy_version", self.w["taxonomy_version_detected"],
                 ", ".join(ext["taxonomy_versions"][:5]))
 
+        # rules of the annotation guide that decide the primary topic (settings.json -> precedence)
+        qb = " ".join([rec.get("question") or "", rec.get("background") or ""])
+        fired = None
+        # rule 9: DORA, IDD, PRIIPs, PEPP, IORP, FICOD... keep their own topic
+        other_framework = any(not r.get("solvency_ii") and r.get("macros") for r in refs)
+        for rule in ([] if other_framework else self.precedence):
+            m = rule["rx"].search(qb)
+            if not m:
+                continue
+            if rule.get("needs_validation_rule") and not ext.get("validation_rules"):
+                continue
+            add(rule["macro"], rule["method"], rule["weight"], m.group(0))
+            fired = fired or rule["macro"]
+
         hits, kw_subs = self.keyword_hits(rec)
         for mid, terms in hits.items():
             n_eff = sum(terms.values())
@@ -176,12 +193,26 @@ class Classifier:
 
         ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
         specific = [(m, s) for m, s in ranked if not self.cfg.is_generic(m)]
-        if specific and specific[0][1] >= self.secondary_min:
+        weak_generic = False
+        if fired:
+            primary, pscore = fired, scores[fired]
+        elif specific and specific[0][1] >= self.secondary_min:
             primary, pscore = specific[0]
         elif ranked:
             primary, pscore = ranked[0]
+            # a generic topic supported only by the regulation says little: a specific topic with
+            # some evidence is preferred, and the record is flagged for review
+            if self.cfg.is_generic(primary) and {e[0] for e in evidence[primary]} <= {"regulation"}:
+                weak_generic = True
+                if specific and specific[0][1] >= self.generic_override_min:
+                    primary, pscore = specific[0]
         else:
             primary, pscore = "other", 0.0
+        # rule 6 of the annotation guide: a module of the SCR is preferred to the SCR as a whole
+        if not fired:
+            children = [(m, sc) for m, sc in ranked if self.cfg.parent(m) == primary and sc >= self.secondary_min]
+            if children:
+                primary, pscore = children[0]
         secondary = [m for m, s in ranked if m != primary and s >= self.secondary_min]
 
         # a sub-module (e.g. Market Risk) implies its parent (SCR)
@@ -194,7 +225,7 @@ class Classifier:
         assigned = [primary] + secondary
         subs = sorted({s for m in assigned for s in subtopics.get(m, ())})
         methods = sorted({ev[0] for ev in evidence.get(primary, [])})
-        review = pscore < self.review_below or primary == "other"
+        review = pscore < self.review_below or primary == "other" or weak_generic
 
         return {
             "primary_topic": primary,

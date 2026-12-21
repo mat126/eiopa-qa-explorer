@@ -1,6 +1,6 @@
 """Stratified sample for the manual validation set (block 2).
 
-The sample covers the cases listed in PROJECT_CONTEXT.md section 14.2. One third of
+The sample covers the cases listed in docs/roadmap.md (block 2). One third of
 it is marked ``test``: it must not be used to tune the configuration.
 Predictions are not written in the annotation sheet, to avoid anchoring the annotator.
 Annotation rules: docs/annotation_guide.md.

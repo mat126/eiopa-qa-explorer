@@ -57,8 +57,9 @@ File: `data/validation/validation_sample.xlsx`, sheet `sample`. 150 Q&As, strati
 
 ## Rules for the status
 
-- `rejected`: EIOPA rejects the whole question (every part).
-- `partially_rejected`: one part rejected, another part answered.
-- An answer that says "rejected" and then explains anyway (e.g. "rejected as per regulatory Q&As,
-  however please find the answer below") is `partially_rejected`.
+- `rejected`: EIOPA rejects the whole question (every part), also when it then explains the
+  point anyway ("rejected as already addressed in the ITS. EIOPA confirms that ...", "rejected,
+  however please find the answer below"): this is the official status. The pipeline marks these
+  cases with `rejected_with_explanation`.
+- `partially_rejected`: one part of the question rejected, another part answered.
 - `no_answer`: the answer is empty.

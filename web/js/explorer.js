@@ -158,7 +158,8 @@
   // ------------------------------------------------------------ card
   function badges(r) {
     const out = [];
-    if (r.status_detected === "rejected") out.push(h("span", { class: "badge rejected", title: t("f_status") }, "✕ " + t("st_rejected")));
+    if (r.status_detected === "rejected") out.push(h("span", { class: "badge rejected", title: t("f_status") },
+      "✕ " + t("st_rejected") + (r.rejected_with_explanation ? " · " + t("badge_explained") : "")));
     if (r.status_detected === "partially_rejected") out.push(h("span", { class: "badge partial" }, "◐ " + t("st_partially_rejected")));
     if (r.status_detected === "no_answer") out.push(h("span", { class: "badge noanswer" }, "○ " + t("st_no_answer")));
     if (r.applicability === "repealed" || r.applicability === "mixed")
@@ -219,7 +220,7 @@
         [t("k_method"), `${methods} · ${(r.classification_score || 0).toFixed(2)}` + (r.review_required ? ` · ${t("badge_review")}` : "")],
         [t("k_family"), (r.regulation_families || []).join(", ")],
         [t("k_applicability"), [App.applicabilityLabel(r.applicability), regs.length ? h("div", { class: "small muted", text: regs.join(" · ") }) : null]],
-        [t("k_status"), App.statusLabel(r.status_detected) + ((r.rejection_reasons || []).length
+        [t("k_status"), App.statusLabel(r.status_detected) + (r.rejected_with_explanation ? " (" + t("badge_explained") + ")" : "") + ((r.rejection_reasons || []).length
           ? " · " + r.rejection_reasons.map((x) => meta.rejection_reasons[x] || x).join(", ") : "")],
         [t("k_pillar"), r.pillar],
         [t("k_scope"), r.scope ? App.scopeLabel(r.scope) : ""],

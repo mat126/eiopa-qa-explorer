@@ -40,6 +40,12 @@ def test_explicit_cells_only(ex):
     assert set(r["rows_detected"]) == {"R0600", "R0200", "R0010"}
 
 
+def test_ranges_are_not_cells(ex):
+    r = run(ex, "Include C0010/R0010-R0120 and C0030/R0130-R0140; see C0010-C0020/R0370 and "
+                "R0010/C0010 to R0340/C0030, but R0270 / C0020 is a cell.")
+    assert r["cells_detected"] == ["R0270/C0020"]
+
+
 def test_template_qualified_codes(ex):
     r = run(ex, "S.29.01.R0190 equals S.08.01.C0130; also S.04.05 R0020 C0020")
     assert "S.29.01 R0190" in r["template_codes"] and "S.08.01 C0130" in r["template_codes"]

@@ -104,3 +104,42 @@ def test_overrides(sample, cfg):
     assert r["primary_topic"] == "governance" and "mcr" in r["secondary_topics"]
     assert "manual" in r["classification_method"] and r["review_required"] is False
     assert rep["applied"] == 2 and len(rep["unmatched"]) == 1 and len(rep["ambiguous"]) == 1 and len(rep["invalid"]) == 1
+
+
+DORA = "(EU) 2022/2554 - Digital Operational Resilience Act (DORA)"
+
+
+def test_validation_question_has_data_quality_as_primary(tools):
+    c = classify(tools, question="Validation BV1243 fails for S.08.01 when no LEI is available", regs=[ITS],
+                 templates=["S.08.01"])
+    assert c["primary_topic"] == "data_quality" and "investments" in c["secondary_topics"]
+    # 'validation' without any rule code (e.g. internal model validation) does not fire
+    c = classify(tools, question="Validation of the internal model under Article 241", regs=[DR], articles=["241"])
+    assert c["primary_topic"] == "scr"
+
+
+def test_module_preferred_to_official_scr(tools):
+    c = classify(tools, question="Equity treatment of a fund", regs=[DR], topics=["Solvency Capital Requirement (SCR)"],
+                 articles=["168"])
+    assert c["primary_topic"] == "market_risk" and "scr" in c["secondary_topics"]
+
+
+def test_precedence_does_not_apply_to_other_frameworks(tools):
+    c = classify(tools, question="Is a joint audit at group level allowed for an ICT provider?", regs=[DORA])
+    assert c["primary_topic"] == "dora"
+
+
+def test_group_and_reporting_precedence(tools):
+    c = classify(tools, question="Own funds at group level: is R0060 included?", regs=[ITS], templates=["S.23.01"])
+    assert c["primary_topic"] == "group_solvency"
+    c = classify(tools, question="Captives are exempted from reporting this template?", regs=[ITS], templates=["S.02.02"])
+    assert c["primary_topic"] == "reporting"
+    c = classify(tools, question="Market risk concentrations sub-module for a single name", regs=[DR], articles=["182"])
+    assert c["primary_topic"] == "market_risk"
+
+
+def test_generic_topic_from_regulation_only_is_flagged(tools):
+    c = classify(tools, question="Should the best estimate and the risk margin include unit-linked contracts?", regs=[ITS])
+    assert c["primary_topic"] == "technical_provisions" and c["review_required"]
+    c = classify(tools, question="What should be reported here?", regs=[ITS])
+    assert c["primary_topic"] == "reporting" and c["review_required"]

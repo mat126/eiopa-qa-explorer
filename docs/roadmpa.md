@@ -1,0 +1,82 @@
+# Roadmap
+
+Status on 21 December 2026. The project is organised in blocks of work rather than in fixed
+versions: each block is released when its checks pass.
+
+| Block | Content | Status |
+|---|---|---|
+| 1. First release | Acquisition, normalisation, status, extraction, classification, monitoring, exports, web app | Done (0.1.0) |
+| 2. Validation | Annotation guide, evaluation tools, manual validation set, rules revised on the dev split | In progress (0.2.0) |
+| 3. Semantic search and RAG export | Embeddings, related Q&As, natural-language search, export for RAG QRT | Planned |
+| 4. Automation | Scheduled download, update and publication | Planned |
+| 5. AI enrichment | Titles, summaries and translations with an approved AI service | Optional |
+
+## Block 1 - First release (done)
+
+- Snapshot of the EIOPA export with date and hash; history of runs, changes and removed Q&As.
+- Normalisation with stable record keys for shared or irregular Question IDs; conservation check
+  of the official texts.
+- Detected status (rejected, rejected with explanation, partially rejected), applicability of
+  the regulations, reliability of the 2019 answer dates.
+- Extraction of templates, cells, articles, regulations, cited Q&As, validation rules and
+  taxonomy versions, with evidence.
+- Multi-label classification from configuration files; review flag for uncertain cases.
+- Static web app: Dashboard, Explorer, Monitor (English and Italian).
+
+Snapshots so far: 18 December 2026 (2,812 Q&As) and 21 December 2026 (3 new Q&As).
+
+## Block 2 - Validation (in progress)
+
+| Step | Status |
+|---|---|
+| Content-level deduplication of snapshots, `check_source.py` | Done (0.1.1) |
+| Annotation guide (`docs/annotation_guide.md`) | Done |
+| Evaluation script with confidence intervals and agreement between annotators | Done (0.1.1) |
+| 100 `dev` Q&As annotated | Done |
+| Rules revised on the `dev` split | Done (0.2.0) |
+| 50 `test` Q&As annotated blind by an independent annotator | To do |
+| ~20 `dev` Q&As annotated again, for the agreement between annotators | To do |
+| Final measure on the `test` split, once | To do |
+| Review of the applicability of the references marked "to verify" | To do |
+| Article mapping of Directive 2009/138/EC checked against the text | To do |
+
+Dev measures (optimistic: rules revised on the same split): primary topic 81%, primary topic
+among the true topics 93%, templates 99.1%, cell precision 83.7%, status 100%.
+
+### Acceptance targets
+
+| Measure | Target |
+|---|---:|
+| Preservation of records and official texts | 100% |
+| Template extraction precision / recall | >= 98% / >= 95% |
+| Macro topic precision | >= 90% |
+| Change detection | 100% on tests |
+| Update errors not reported | 0 |
+
+The targets are checked on the `test` split. Uncertain classifications are flagged, not forced.
+
+## Block 3 - Semantic search and RAG export (planned)
+
+- Embeddings with `multilingual-e5-small` (as in RAG QRT), computed offline; browser search
+  combining BM25 and embeddings.
+- Related Q&As from embeddings, in addition to the Q&As cited in the texts.
+- Classification of the Q&As still without a topic, measured against the block 2 baseline.
+- Export for RAG QRT: one chunk per Q&A, with template and cell codes in the format of
+  `qrt_rag.codes`, so the two projects can be joined on template + cell.
+
+## Block 4 - Automation (planned)
+
+- Scheduled check and download (e.g. GitHub Actions), using `check_source.py`.
+- Automatic run of the pipeline, publication only when every critical check passes.
+- Publication of the web app (e.g. GitHub Pages or a static Hugging Face Space).
+
+## Block 5 - AI enrichment (optional)
+
+Titles, summaries and Italian translations, only with an approved AI service and always marked as
+derived content.
+
+## Out of scope
+
+- Answers generated automatically from the Q&As.
+- Any confidential or company data: the project uses public EIOPA material only.
+- Definitive judgements on the legal validity of a Q&A.

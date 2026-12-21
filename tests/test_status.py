@@ -28,8 +28,13 @@ def test_mention_of_another_rejected_qa_is_not_a_rejection(det):
 def test_partial_and_two_part_rejections(det):
     assert det.detect("The first question is rejected because it is addressed in Article 68. "
                       "On the second question: yes.")["status_detected"] == "partially_rejected"
-    assert det.detect("This question is rejected as per regulatory Q&As, however please find the answer below: "
-                      "...")["status_detected"] == "partially_rejected"
+    # rejected, but explained anyway: stays rejected (official status), flagged as explained
+    r = det.detect("This question is rejected as per regulatory Q&As, however please find the answer below: ...")
+    assert r["status_detected"] == "rejected" and r["rejected_with_explanation"] is True
+    r = det.detect("The question has been rejected as the issue is addressed in the ITS. EIOPA confirms that zero "
+                   "should be reported.")
+    assert r["status_detected"] == "rejected" and r["rejected_with_explanation"] is True
+    assert det.detect("This question has been rejected because it is unclear.")["rejected_with_explanation"] is False
     both = ("The question has been rejected because the provisions are clearly specified in article 6. "
             "The second question has been rejected as it requires bespoke advice.")
     assert det.detect(both)["status_detected"] == "rejected"
@@ -74,4 +79,5 @@ def test_migration_dates(cfg):
 def test_fixture_statuses(by_raw_id):
     assert by_raw_id("3654")[0]["status_detected"] == "answered"
     assert by_raw_id("3404")[0]["status_detected"] == "rejected"          # first and second question rejected
-    assert by_raw_id("2339")[0]["status_detected"] == "partially_rejected"
+    assert by_raw_id("2339")[0]["status_detected"] == "rejected"
+    assert by_raw_id("2339")[0]["rejected_with_explanation"] is True

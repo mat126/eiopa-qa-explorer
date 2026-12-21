@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+- `docs/roadmap.md`: blocks of work, status and acceptance targets.
+- The internal project document (`PROJECT_CONTEXT.md`) is no longer part of the repository.
+- `.gitignore`: local development files excluded.
+
+## 0.2.0 - 2026-12-21 (block 2, rules revised on the dev split)
+
+Classification version 0.2.0. Rules of `docs/annotation_guide.md` confirmed by the project owner.
+
+- Precedence rules (`settings.json` -> `classification.precedence`), Solvency II only: validation
+  questions with a BV/EV rule -> Data Quality; XBRL and filing questions -> Taxonomy; reporting
+  mechanics (S.01.01/S.01.02, exemptions, deadlines, semi-annual) -> Reporting; group questions
+  (group level, consolidation, method 1/2, intra-group) -> Group Solvency.
+- A module of the SCR (Market, Underwriting, Counterparty Default Risk) is preferred to the SCR
+  as a whole as primary topic.
+- A generic topic supported only by the regulation is flagged for review, and a specific topic
+  with some evidence (>= 0.3) is preferred.
+- Taxonomy versions found in the text weigh less (0.45): a mention is not a taxonomy question.
+- Template mapping: S.29.02 -> Investments, S.29.03 and S.29.04 -> Technical Provisions.
+- Ranges (`C0010/R0010-R0120`, `C0010-C0020/R0370`, `R0010/C0010 to R0340/C0030`) are no longer
+  extracted as cells.
+- Status: a rejection followed by an explanation ("EIOPA confirms that ...") stays `rejected`
+  (the official status) and sets the new field `rejected_with_explanation`, shown in the web app;
+  `partially_rejected` only when one part is rejected and another answered.
+- Dev split (100 Q&As): primary topic 66% -> 81%, primary among the true topics 89% -> 93%,
+  cell precision 70.6% -> 83.7%, status 98% -> 100%. Held-out official topics on the whole
+  archive: 81.4% -> 83.7% (any topic 87.7% -> 87.4%).
+
 ## 0.1.1 - 2026-12-21 (block 2, tools and dev annotation)
 
 - Snapshots are deduplicated on content: a regenerated export with the same Q&As does not create

@@ -46,7 +46,7 @@
       st_answered: "Answered", st_rejected: "Rejected", st_partially_rejected: "Partially rejected", st_no_answer: "No answer",
       ap_in_force: "In force", ap_repealed: "Repealed", ap_mixed: "In force and repealed", ap_to_verify: "To verify",
       sc_group: "Group", sc_individual: "Individual", sc_both: "Individual and group",
-      badge_review: "to review", badge_modified: "modified", badge_collision: "ID shared with another Q&A",
+      badge_review: "to review", badge_explained: "with explanation", badge_modified: "modified", badge_collision: "ID shared with another Q&A",
       mon_title: "Monitor", mon_lead: "Changes between two snapshots of the EIOPA export. History is never deleted: removed Q&As stay in the archive of the repository.",
       mon_only_one: "Only one snapshot is available ({date}). Download a new Excel file from EIOPA and run the pipeline to see the changes.",
       mon_snapshot: "Update", mon_new: "New Q&As", mon_answer: "Modified texts", mon_meta: "Modified metadata",
@@ -57,6 +57,8 @@
       m_template_text: "templates in the text", m_keywords: "keywords", m_article_field: "Article field",
       m_article_text: "articles in the question", m_validation_rule: "validation rules", m_taxonomy_version: "taxonomy version",
       m_manual: "manual correction", show_evidence: "evidence",
+      m_validation_question: "validation question", m_xbrl_question: "XBRL question",
+      m_reporting_mechanics: "reporting mechanics", m_group_question: "group question",
     },
     it: {
       tagline: "Catalogo non ufficiale delle Q&A EIOPA sulla regolamentazione", theme: "Tema",
@@ -102,7 +104,7 @@
       st_answered: "Con risposta", st_rejected: "Respinta", st_partially_rejected: "Respinta in parte", st_no_answer: "Senza risposta",
       ap_in_force: "In vigore", ap_repealed: "Abrogata", ap_mixed: "In vigore e abrogata", ap_to_verify: "Da verificare",
       sc_group: "Gruppo", sc_individual: "Individuale", sc_both: "Individuale e gruppo",
-      badge_review: "da verificare", badge_modified: "modificata", badge_collision: "ID condiviso con un'altra Q&A",
+      badge_review: "da verificare", badge_explained: "con spiegazione", badge_modified: "modificata", badge_collision: "ID condiviso con un'altra Q&A",
       mon_title: "Monitor", mon_lead: "Variazioni tra due snapshot dell'export EIOPA. Lo storico non viene mai cancellato: le Q&A rimosse restano nell'archivio del repository.",
       mon_only_one: "È disponibile un solo snapshot ({date}). Scarica un nuovo Excel da EIOPA ed esegui la pipeline per vedere le variazioni.",
       mon_snapshot: "Aggiornamento", mon_new: "Nuove Q&A", mon_answer: "Testi modificati", mon_meta: "Metadati modificati",
@@ -113,6 +115,8 @@
       m_template_text: "template nel testo", m_keywords: "parole chiave", m_article_field: "campo Article",
       m_article_text: "articoli nella domanda", m_validation_rule: "regole di validazione", m_taxonomy_version: "versione della tassonomia",
       m_manual: "correzione manuale", show_evidence: "evidenze",
+      m_validation_question: "domanda su validazioni", m_xbrl_question: "domanda su XBRL",
+      m_reporting_mechanics: "meccanica del reporting", m_group_question: "domanda di gruppo",
     },
   };
   let lang = "en";

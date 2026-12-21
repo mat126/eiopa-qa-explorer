@@ -37,6 +37,23 @@ For each macro topic the strongest evidence of each method is combined with a no
 when no specific topic reaches 0.5. Secondary topics need 0.5. Below 0.6 the record is flagged
 for review: keywords alone (max 0.45) never pass.
 
+## Precedence rules
+
+Some rules of `docs/annotation_guide.md` decide the primary topic before the scores
+(`settings.json` -> `classification.precedence`). They are checked in order on question and
+background, only for Solvency II Q&As (other frameworks keep their own topic):
+
+| Order | Primary topic | Fires on |
+|---:|---|---|
+| 1 | Data Quality | "validation" or a BV/EV code, and a validation rule found in the Q&A |
+| 2 | Taxonomy | XBRL, filing rules or manual, instance documents, DPM, pure metric |
+| 3 | Reporting | S.01.01/S.01.02, exemptions from reporting, semi-annual, deadlines, first submission |
+| 4 | Group Solvency | group level/SCR/own funds/supervisor, consolidated group/method, method 1/2, intra-group |
+
+Without a precedence rule, a module of the SCR is preferred to the SCR as a whole, and a generic
+topic supported only by the regulation is replaced by a specific topic with score >= 0.3 and
+flagged for review.
+
 ## Rules of thumb
 
 - Add a template mapping before adding keywords: templates are the strongest signal.

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T09:36:29+00:00",
+ "generated_at": "2026-12-21T11:34:32+00:00",
  "snapshot": {
   "file": "eiopa-qa_2026-12-21_05aac8b1.xlsx",
   "sha256": "05aac8b153ede1daebea314b3f19dc79d526ead240035f076092852bff8b1415",
@@ -7,7 +7,7 @@
   "size_bytes": 1316025,
   "original_name": "eiopa-qa.xlsx",
   "source_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en",
-  "already_present": false
+  "already_present": true
  },
  "structure": {
   "rows": 2815,
@@ -27,13 +27,13 @@
   "extra_columns": []
  },
  "versions": {
-  "pipeline": "0.1.0",
-  "classification": "0.1.0",
+  "pipeline": "0.2.0",
+  "classification": "0.2.0",
   "taxonomy": "0.1.0",
   "regulations": "0.1.0",
   "topic_mapping": "0.1.0",
-  "template_mapping": "0.1.0",
-  "status_rules": "0.1.0",
+  "template_mapping": "0.2.0",
+  "status_rules": "0.2.0",
   "keywords": "0.1.0",
   "query_synonyms_it": "0.1.0",
   "extraction_rules": "0.1.0",
@@ -107,39 +107,39 @@
  "counts": {
   "records": 2815,
   "solvency_ii": 2425,
-  "rejected": 380,
-  "partially_rejected": 1,
+  "rejected": 381,
+  "partially_rejected": 0,
   "no_answer": 40,
   "without_official_topic": 1276,
   "without_official_topic_classified": 1268,
   "repealed_regulation": 1109,
   "answer_date_not_reliable": 1140,
-  "review_required": 119,
+  "review_required": 289,
   "id_collisions": 36,
   "exact_duplicates": 4,
   "with_templates_detected": 1208,
-  "with_cells_detected": 222,
+  "with_cells_detected": 196,
   "with_cited_qas": 403
  },
- "classification_changes": 0,
+ "classification_changes": 470,
  "overrides": null,
  "evaluation": {
   "heldout_official": {
    "description": "Records whose official QA Topic maps to a specific macro topic, classified again without the official topic. 'Primary accuracy': the predicted primary topic is one of the official macro topics or a sub-module of one (Market Risk for SCR); 'any-topic accuracy': at least one assigned topic is; 'coverage': a topic other than 'Other' is assigned. Development measure, not an independent test.",
    "overall": {
     "n": 802,
-    "primary_accuracy": 0.812,
-    "any_accuracy": 0.875,
+    "primary_accuracy": 0.837,
+    "any_accuracy": 0.874,
     "coverage": 0.993,
-    "review_rate": 0.108
+    "review_rate": 0.102
    },
    "by_family": {
     "Delegated Regulation": {
      "n": 315,
-     "primary_accuracy": 0.797,
+     "primary_accuracy": 0.787,
      "any_accuracy": 0.851,
      "coverage": 0.987,
-     "review_rate": 0.165
+     "review_rate": 0.159
     },
     "DORA": {
      "n": 119,
@@ -150,10 +150,10 @@
     },
     "Reporting ITS": {
      "n": 68,
-     "primary_accuracy": 0.456,
+     "primary_accuracy": 0.779,
      "any_accuracy": 0.838,
      "coverage": 1.0,
-     "review_rate": 0.0
+     "review_rate": 0.015
     },
     "Insurance Distribution": {
      "n": 65,
@@ -164,21 +164,21 @@
     },
     "Solvency II Directive": {
      "n": 52,
-     "primary_accuracy": 0.577,
-     "any_accuracy": 0.577,
+     "primary_accuracy": 0.538,
+     "any_accuracy": 0.558,
      "coverage": 0.981,
-     "review_rate": 0.577
+     "review_rate": 0.519
     },
     "Risk-Free Rates and technical information": {
      "n": 45,
-     "primary_accuracy": 1.0,
+     "primary_accuracy": 0.978,
      "any_accuracy": 1.0,
      "coverage": 1.0,
      "review_rate": 0.0
     },
     "EIOPA Guidelines": {
      "n": 37,
-     "primary_accuracy": 0.703,
+     "primary_accuracy": 0.73,
      "any_accuracy": 0.784,
      "coverage": 1.0,
      "review_rate": 0.0
@@ -213,14 +213,14 @@
     },
     "Other": {
      "n": 10,
-     "primary_accuracy": 0.5,
+     "primary_accuracy": 0.7,
      "any_accuracy": 0.8,
      "coverage": 0.9,
-     "review_rate": 0.5
+     "review_rate": 0.4
     },
     "Disclosure ITS": {
      "n": 2,
-     "primary_accuracy": 0.5,
+     "primary_accuracy": 1.0,
      "any_accuracy": 1.0,
      "coverage": 1.0,
      "review_rate": 0.0
@@ -255,33 +255,33 @@
  "by_primary_topic": [
   [
    "Investments",
-   398,
-   10
+   364,
+   29
   ],
   [
    "Reporting",
-   352,
-   0
-  ],
-  [
-   "SCR",
-   350,
-   4
+   363,
+   126
   ],
   [
    "Technical Provisions",
-   311,
-   12
+   310,
+   17
   ],
   [
    "Group Solvency",
-   143,
-   4
+   202,
+   3
   ],
   [
-   "Own Funds",
-   143,
-   4
+   "SCR",
+   187,
+   6
+  ],
+  [
+   "Market Risk",
+   154,
+   5
   ],
   [
    "ICT and Operational Resilience (DORA)",
@@ -289,9 +289,14 @@
    1
   ],
   [
-   "Risk Free Rates",
-   129,
-   3
+   "Underwriting Risk",
+   136,
+   7
+  ],
+  [
+   "Data Quality",
+   135,
+   0
   ],
   [
    "Insurance Distribution (IDD)",
@@ -299,29 +304,34 @@
    8
   ],
   [
+   "Risk Free Rates",
+   121,
+   3
+  ],
+  [
    "Balance Sheet",
-   124,
-   2
-  ],
-  [
-   "Market Risk",
-   99,
-   4
-  ],
-  [
-   "Underwriting Risk",
-   94,
-   6
+   92,
+   3
   ],
   [
    "Reinsurance",
-   81,
-   2
+   80,
+   7
   ],
   [
-   "Data Quality",
+   "Own Funds",
+   79,
+   4
+  ],
+  [
+   "Taxonomy",
    58,
-   0
+   8
+  ],
+  [
+   "Counterparty Default Risk",
+   53,
+   2
   ],
   [
    "Other",
@@ -336,17 +346,12 @@
   [
    "IORP and Pensions",
    31,
-   4
+   5
   ],
   [
    "Governance",
    30,
-   4
-  ],
-  [
-   "Counterparty Default Risk",
-   28,
-   2
+   5
   ],
   [
    "PRIIPs",
@@ -355,18 +360,13 @@
   ],
   [
    "Disclosure",
-   25,
+   19,
    8
   ],
   [
    "MCR",
-   20,
-   4
-  ],
-  [
-   "Taxonomy",
-   16,
-   0
+   18,
+   5
   ],
   [
    "PEPP",
@@ -387,70 +387,74 @@
  "by_method": [
   [
    "keywords + template_field + template_text",
-   569
-  ],
-  [
-   "template_field + template_text",
-   318
+   457
   ],
   [
    "keywords + official_topic + regulation",
-   284
+   279
   ],
   [
    "keywords + regulation",
-   251
+   238
+  ],
+  [
+   "template_field + template_text",
+   237
   ],
   [
    "regulation",
-   236
-  ],
-  [
-   "keywords + official_topic",
-   155
-  ],
-  [
-   "keywords + template_field",
-   85
-  ],
-  [
-   "official_topic",
-   84
-  ],
-  [
-   "keywords + template_text",
-   80
+   176
   ],
   [
    "article_field + article_text + keywords",
-   76
-  ],
-  [
-   "template_field",
-   55
+   105
   ],
   [
    "article_field + keywords",
-   50
+   97
   ],
   [
-   "official_topic + regulation",
-   45
+   "keywords + official_topic",
+   93
+  ],
+  [
+   "keywords + validation_question + validation_rule",
+   91
   ],
   [
    "keywords",
-   41
+   82
   ],
   [
-   "article_field + keywords + official_topic",
-   38
+   "keywords + template_text",
+   74
   ],
   [
-   "keywords + official_topic + validation_rule",
-   37
+   "keywords + template_field",
+   66
   ],
   [
-   "template_text",
+   "template_field",
+   48
+  ],
+  [
+   "official_topic + regulation",
+   44
+  ],
+  [
+   "article_field + article_text",
+   42
+  ],
+  [
+   "group_question + keywords",
+   40
+  ],
+  [
+   "article_field",
+   39
+  ],
+  [
+   "keywords + official_topic + validation_question + validation_rule",
    36
   ],
   [
@@ -458,103 +462,191 @@
    35
   ],
   [
-   "article_field + article_text + keywords + official_topic",
+   "official_topic",
+   35
+  ],
+  [
+   "article_field + keywords + official_topic",
+   29
+  ],
+  [
+   "group_question + keywords + template_field + template_text",
+   29
+  ],
+  [
+   "template_text",
    28
   ],
   [
-   "article_field + article_text",
+   "keywords + xbrl_question",
    27
   ],
   [
-   "article_field",
-   26
-  ],
-  [
    "official_topic + regulation + template_field + template_text",
-   25
+   24
   ],
   [
-   "keywords + official_topic + regulation + template_field + template_text",
-   20
+   "article_field + article_text + keywords + official_topic",
+   21
   ],
   [
-   "keywords + validation_rule",
-   20
-  ],
-  [
-   "keywords + regulation + template_field + template_text",
+   "group_question",
    19
   ],
   [
-   "keywords + taxonomy_version",
-   15
+   "keywords + official_topic + regulation + template_field + template_text",
+   18
+  ],
+  [
+   "keywords + regulation + template_field + template_text",
+   17
   ],
   [
    "keywords + official_topic + regulation + template_field",
    15
   ],
   [
-   "article_text + keywords + official_topic",
+   "keywords + taxonomy_version + xbrl_question",
+   15
+  ],
+  [
+   "regulation + reporting_mechanics",
    14
-  ],
-  [
-   "keywords + official_topic + template_field + template_text",
-   13
-  ],
-  [
-   "regulation + template_field + template_text",
-   13
-  ],
-  [
-   "article_field + official_topic",
-   11
   ],
   [
    "official_topic + regulation + template_field",
    11
   ],
   [
-   "official_topic + template_field + template_text",
+   "group_question + keywords + regulation",
+   11
+  ],
+  [
+   "keywords + official_topic + regulation + reporting_mechanics",
+   10
+  ],
+  [
+   "keywords + taxonomy_version",
    9
   ],
   [
-   "article_field + article_text + official_topic",
+   "article_text + keywords + official_topic",
+   9
+  ],
+  [
+   "regulation + template_field + template_text",
+   9
+  ],
+  [
+   "article_text + keywords",
    8
   ],
   [
-   "keywords + official_topic + regulation + template_text",
+   "keywords + official_topic + template_field + template_text",
+   8
+  ],
+  [
+   "keywords + regulation + reporting_mechanics",
+   8
+  ],
+  [
+   "keywords + regulation + reporting_mechanics + template_field + template_text",
+   8
+  ],
+  [
+   "article_field + official_topic",
    7
   ],
   [
-   "article_text + official_topic",
+   "official_topic + regulation + reporting_mechanics",
    7
+  ],
+  [
+   "xbrl_question",
+   7
+  ],
+  [
+   "regulation + reporting_mechanics + template_field + template_text",
+   7
+  ],
+  [
+   "official_topic + template_field + template_text",
+   6
+  ],
+  [
+   "keywords + official_topic + regulation + reporting_mechanics + template_field + template_text",
+   6
+  ],
+  [
+   "article_field + article_text + official_topic",
+   6
   ],
   [
    "official_topic + regulation + template_text",
    6
   ],
   [
-   "keywords + official_topic + template_field",
+   "article_field + article_text + group_question + keywords + official_topic",
    5
   ],
   [
-   "regulation + template_text",
+   "keywords + official_topic + regulation + reporting_mechanics + template_text",
    5
+  ],
+  [
+   "article_field + article_text + group_question + keywords",
+   5
+  ],
+  [
+   "keywords + official_topic + regulation + template_text",
+   5
+  ],
+  [
+   "keywords + validation_rule",
+   5
+  ],
+  [
+   "article_text",
+   4
+  ],
+  [
+   "group_question + keywords + template_field",
+   4
   ],
   [
    "article_field + article_text + keywords + template_field",
    4
   ],
   [
-   "article_text",
-   3
+   "regulation + template_text",
+   4
   ],
   [
    "regulation + template_field",
    3
   ],
   [
-   "article_field + article_text + keywords + template_field + template_text",
+   "validation_question + validation_rule",
+   3
+  ],
+  [
+   "group_question + keywords + official_topic + template_field + template_text",
+   3
+  ],
+  [
+   "article_field + group_question + keywords + official_topic",
+   3
+  ],
+  [
+   "group_question + template_field + template_text",
+   3
+  ],
+  [
+   "official_topic + regulation + reporting_mechanics + template_field + template_text",
+   3
+  ],
+  [
+   "group_question + keywords + official_topic + regulation",
    3
   ],
   [
@@ -562,19 +654,35 @@
    3
   ],
   [
+   "official_topic + regulation + reporting_mechanics + template_text",
+   2
+  ],
+  [
    "article_field + keywords + official_topic + regulation",
    2
   ],
   [
-   "article_text + keywords",
+   "group_question + keywords + official_topic",
    2
   ],
   [
-   "official_topic + template_field",
+   "article_field + article_text + keywords + template_field + template_text",
    2
   ],
   [
-   "article_field + article_text + keywords + official_topic + template_field + template_text",
+   "article_text + official_topic",
+   2
+  ],
+  [
+   "reporting_mechanics",
+   2
+  ],
+  [
+   "article_field + official_topic + reporting_mechanics",
+   2
+  ],
+  [
+   "article_field + group_question + keywords",
    2
   ],
   [
@@ -586,10 +694,6 @@
    1
   ],
   [
-   "article_field + keywords + official_topic + template_text",
-   1
-  ],
-  [
    "article_field + article_text + keywords + official_topic + template_text",
    1
   ],
@@ -598,11 +702,11 @@
    1
   ],
   [
-   "article_field + keywords + official_topic + regulation + template_field",
+   "keywords + official_topic + template_field",
    1
   ],
   [
-   "taxonomy_version",
+   "article_field + group_question + keywords + official_topic + regulation + template_field",
    1
   ],
   [
@@ -610,7 +714,27 @@
    1
   ],
   [
+   "group_question + regulation",
+   1
+  ],
+  [
+   "group_question + official_topic",
+   1
+  ],
+  [
+   "official_topic + template_field",
+   1
+  ],
+  [
    "article_field + official_topic + regulation",
+   1
+  ],
+  [
+   "keywords + reporting_mechanics",
+   1
+  ],
+  [
+   "article_field + template_field",
    1
   ],
   [
@@ -618,7 +742,27 @@
    1
   ],
   [
+   "keywords + official_topic + reporting_mechanics",
+   1
+  ],
+  [
+   "article_field + article_text + keywords + official_topic + template_field + template_text",
+   1
+  ],
+  [
    "keywords + regulation + template_text",
+   1
+  ],
+  [
+   "regulation + reporting_mechanics + template_text",
+   1
+  ],
+  [
+   "keywords + regulation + reporting_mechanics + template_text",
+   1
+  ],
+  [
+   "group_question + keywords + template_text",
    1
   ],
   [

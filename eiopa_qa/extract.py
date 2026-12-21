@@ -15,6 +15,10 @@ import re
 from .normalize import TEXT_FIELDS
 
 
+RANGE_AFTER = re.compile(r"\s*(?:-|–|to)\s*[RC]\d{4}", re.IGNORECASE)
+RANGE_BEFORE = re.compile(r"(?:[RC]\d{4}\s*(?:-|–)|\bto)\s*$", re.IGNORECASE)
+
+
 def _norm_article(s: str) -> str:
     return re.sub(r"\s+", "", s)
 
@@ -99,6 +103,9 @@ class Extractor:
 
         for m in self.re_pair.finditer(text):
             if any(s <= m.start() < e for s, e in taken):
+                continue
+            # 'C0010/R0010-R0120', 'C0010-C0020/R0370', 'R0010/C0010 to R0340/C0030' are ranges, not cells
+            if RANGE_AFTER.match(text, m.end()) or RANGE_BEFORE.search(text[max(0, m.start() - 12):m.start()]):
                 continue
             row = (m.group(1) or m.group(4)).upper()
             col = (m.group(2) or m.group(3)).upper()

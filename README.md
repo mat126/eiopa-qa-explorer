@@ -45,15 +45,15 @@ be changed without touching the code.
 **Classification quality (development measure).** On the 799 Q&As whose official topic maps
 to a specific macro topic, the classifier was run again *without* the official topic: the
 primary topic matches the official one (or is a sub-module of it, e.g. Market Risk for SCR)
-in 81.4% of cases, and at least one assigned topic matches in 87.7%. The configuration was
+in 83.7% of cases, and at least one assigned topic matches in 87.4%. The configuration was
 written while looking at this archive, so this is **not an independent test**.
 
 **Manual validation (in progress).** On the 100 `dev` records of the validation sheet, annotated
 following `docs/annotation_guide.md`: template extraction precision and recall 99.1%, cell
-precision 70.6% (ranges such as `C0010/R0010-R0120` are taken as cells), status 98%, primary topic
-66% (89% of the predicted primary topics are among the true topics). The dev labels were written by
-Claude, which also wrote the rules; the 50 `test` records will be annotated independently and
-evaluated once. Details in `reports/validation_dev.md`.
+precision 83.7% and recall 97.3%, status 100%, primary topic 81% (95% CI 72-88%; 93% of the
+predicted primary topics are among the true topics). The rules were revised on this split and the
+dev labels were written by Claude, which also wrote the rules: these numbers are optimistic. The
+50 `test` records will be annotated independently and evaluated once. Details in `reports/validation_dev.md`.
 
 ## Quick start
 
@@ -87,9 +87,11 @@ data/history/  runs, changes between snapshots, removed Q&As (versioned)
 data/processed/ datasets (generated, not versioned)
 data/overrides/ manual corrections that survive updates
 reports/       update reports
-docs/          data dictionary, taxonomy guide, update process, user guide
+docs/          data dictionary, taxonomy and annotation guides, update process, user guide, roadmap
 tests/         pytest suite with fixtures taken from the real archive
 ```
+
+Planned work and status: [docs/roadmap.md](docs/roadmap.md).
 
 ## Design choices
 
