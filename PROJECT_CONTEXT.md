@@ -7,7 +7,7 @@
 | Versione | 0.3 |
 | Data | 21/12/2026 |
 | Autore | Matteo Morella |
-| Stato | Blocco 1 completato: prima release 0.1.0 verificata |
+| Stato | Blocco 2 in corso: strumenti di validazione e annotazione dev (release 0.1.1) |
 | File | PROJECT_CONTEXT.md |
 
 ### Modifiche rispetto alla versione 0.2
@@ -1237,15 +1237,44 @@ sull'argomento principale (44,8%) perché le Q&A sulle validazioni
 ricevono come principale l'argomento del template e Data Quality come
 secondario (83,6% almeno uno).
 
+Aggiornamento del 21/12/2026 (release 0.1.1, inizio blocco 2):
+
+- Repository pubblicato: github.com/mat126/eiopa-qa-explorer.
+- Due snapshot reali: 18/12 (2.812 Q&A) e 21/12 (+3 nuove Q&A, nessuna
+  modificata o rimossa). Monitor verificato sul caso reale.
+- Deduplica degli snapshot sul contenuto e script `check_source.py`.
+- Guida di annotazione (`docs/annotation_guide.md`) e script di
+  valutazione con intervalli di Wilson.
+- Annotate da Claude le 100 Q&A `dev`; le 50 `test` restano da annotare
+  alla cieca a cura di Matteo, insieme a circa 20 `dev` per misurare
+  l'accordo tra annotatori.
+
+Prima misura sul dev (etichette di Claude, quindi non indipendente):
+
+| Misura | Valore |
+|---|---:|
+| Template, precisione / richiamo | 99,1% / 99,1% |
+| Celle, precisione / richiamo | 70,6% / 97,3% |
+| Argomento principale corretto | 66% (IC 95% 56-75%) |
+| Argomento principale tra quelli veri | 89% |
+| Stato | 98% |
+
+Le cause principali degli errori sull'argomento principale: le Q&A
+sulle validazioni prendono come principale l'argomento del template; il
+topic ufficiale "SCR" prevale sul sotto-modulo; il solo riferimento
+normativo assegna "Reporting" senza segnalare il caso come da
+verificare; le domande sulla meccanica del reporting (S.01.01,
+esenzioni) prendono l'argomento del template. Gli errori sulle celle
+nascono dagli intervalli (`C0010/R0010-R0120`).
+
 Prossimi passi:
 
-1. Caricare il repository su GitHub.
-2. Scaricare un nuovo Excel e rieseguire la pipeline: primo test reale del
-   Monitor.
-3. Blocco 2: annotare il campione di validazione (prima le 100 Q&A `dev`),
-   rivedere tassonomia e mappature, poi misurare una sola volta sulle 50 `test`.
-4. Rivedere `applicability` dei riferimenti segnati "da verificare" e la
-   mappa degli articoli della Direttiva.
+1. Matteo conferma o modifica le regole della guida di annotazione.
+2. Revisione delle regole sul dev (validazioni, sotto-moduli SCR,
+   intervalli di celle, stato "respinta in parte", meccanica del
+   reporting).
+3. Annotazione delle 50 Q&A `test` da parte di Matteo, poi misura finale
+   una sola volta.
 
 ## 23. Punti da verificare
 

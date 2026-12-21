@@ -214,3 +214,8 @@ def normalize_records(df: pd.DataFrame, cfg) -> list[dict]:
         rec["source_hash"] = sha256(rec["content_hash"] + rec["metadata_hash"])
         records.append(rec)
     return records
+
+
+def content_fingerprint(records: list[dict]) -> str:
+    """Fingerprint of a whole snapshot: independent of the file bytes and of the row order."""
+    return sha256("\n".join(sorted(r["source_hash"] for r in records)))

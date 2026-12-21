@@ -2,6 +2,8 @@
 
 Block 1 works with a file downloaded manually. Automatic download and scheduling are block 4.
 
+0. Optional: `python scripts/check_source.py` tells whether the export has changed since the last
+   check (exit code 0 = probably new, 1 = probably unchanged, 2 = cannot tell). It is only a hint.
 1. Download `eiopa-qa.xlsx` from
    https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en
 2. Run `python scripts/run_pipeline.py --source eiopa-qa.xlsx` (add `--acquired-on YYYY-MM-DD`
@@ -15,7 +17,7 @@ Block 1 works with a file downloaded manually. Automatic download and scheduling
 
 | Step | Behaviour |
 |---|---|
-| Snapshot | The file is copied to `data/raw/` with its date and hash. An identical file is not copied again and does not create a new run |
+| Snapshot | The file is copied to `data/raw/` with its date and hash. An identical file, or a file with the same Q&As as the latest snapshot, is not copied again and does not create a new run |
 | Structure check | A missing column stops the run: nothing is written |
 | Normalisation and checks | Record count, unique keys and text conservation are critical: if they fail, nothing is exported |
 | Comparison | With the previous run, on record key, then on ID + question for re-keyed records. Whitespace-only changes are ignored |
@@ -51,6 +53,7 @@ Unmatched or invalid entries are listed in the report.
 ## Validation set (block 2)
 
 `python scripts/build_validation_sample.py` writes `data/validation/validation_sample.xlsx`
-(150 records, stratified, one third marked `test`). Fill the `*_true` columns, then use
-`eiopa_qa.evaluation.evaluate_labels(records, labels, split="dev")`. Keep the `test` split for
-the final measure only.
+(150 records, stratified, one third marked `test`). Annotate following `docs/annotation_guide.md`,
+check the sheet with `python scripts/evaluate_validation.py --check-only`, then run
+`python scripts/evaluate_validation.py --split dev`. Keep the `test` split for the final measure
+only (`--split test`, once).

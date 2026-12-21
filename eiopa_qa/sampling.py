@@ -3,6 +3,7 @@
 The sample covers the cases listed in PROJECT_CONTEXT.md section 14.2. One third of
 it is marked ``test``: it must not be used to tune the configuration.
 Predictions are not written in the annotation sheet, to avoid anchoring the annotator.
+Annotation rules: docs/annotation_guide.md.
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ STRATA = {
 }
 
 ANNOTATION_COLUMNS = ["primary_topic_true", "topics_true", "templates_true", "cells_true",
-                      "status_true", "applicability_true", "notes"]
+                      "status_true", "applicability_true", "annotator", "notes"]
 
 
 def build_sample(records: list[dict], size: int = 150, per_stratum: int = 14, test_share: float = 1 / 3,
@@ -71,6 +72,7 @@ def write_sample(df: pd.DataFrame, path, macro_ids: list[str]) -> str:
             "Explicit cells, e.g. 'S.26.01 R0600/C0020', separated by ';'",
             "answered / rejected / partially_rejected / no_answer",
             "in_force / repealed / mixed / to_verify",
+            "Initials of the annotator",
             "Free text",
         ]})
     with pd.ExcelWriter(path, engine="openpyxl") as xw:

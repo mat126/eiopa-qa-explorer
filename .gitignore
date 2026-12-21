@@ -14,3 +14,8 @@ data/processed/qa_records.xlsx
 /eiopa-qa.xlsx
 *.tmp
 ~$*.xlsx
+
+# File di Produzione
+repository.txt
+repository_web.txt
+struttura.txt

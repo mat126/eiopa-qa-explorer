@@ -22,7 +22,7 @@ from .evaluation import heldout_official, template_agreement
 from .export import read_json, write_json, write_processed, write_report, write_web_data
 from .extract import Extractor
 from .ids import assign_record_keys, build_id_index
-from .normalize import normalize_records, read_source
+from .normalize import content_fingerprint, normalize_records, read_source
 from .overrides import apply_overrides, load_overrides
 from .status import RegulationResolver, StatusDetector, answer_date_reliable, applicability
 from .validate import raise_if_failed, run_checks
@@ -139,7 +139,12 @@ def run_pipeline(source, repo_dir=".", *, config_dir=None, acquired_on=None, sou
     web_data_path = Path(web_data_path) if web_data_path else repo / s["export"]["web_data_file"]
     overrides_path = overrides_path or repo / "data" / "overrides" / "overrides.json"
 
-    snap = snapshot_source(source, raw_dir, acquired_on, source_url or s["source"]["download_url"])
+    def content_of(path):
+        df, _ = read_source(path, s["source"]["expected_columns"])
+        return content_fingerprint(normalize_records(df, cfg))
+
+    snap = snapshot_source(source, raw_dir, acquired_on, source_url or s["source"]["download_url"],
+                           content_sha256=content_of(source), content_of=content_of)
     raw_df, structure = read_source(raw_dir / snap["file"], s["source"]["expected_columns"])
     records, ctx = process_records(raw_df, cfg, overrides_path)
 

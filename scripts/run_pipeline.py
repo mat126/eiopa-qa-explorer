@@ -31,6 +31,10 @@ def main(argv=None):
     except (SourceStructureError, ValidationError) as exc:
         print(f"STOPPED: {exc}", file=sys.stderr)
         return 2
+    if s["snapshot"].get("same_content"):
+        print("The file differs from the latest snapshot only in its bytes: same Q&As, no new snapshot.")
+    elif s["snapshot"].get("already_present"):
+        print("This file is already in data/raw: no new snapshot.")
     print(json.dumps({"snapshot": s["snapshot"]["file"], "counts": s["counts"],
                       "changes": s["changes"]["counts"] if s["changes"] else None,
                       "checks_passed": s["checks"]["passed"], "outputs": s["outputs"]}, indent=2))

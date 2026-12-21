@@ -46,9 +46,14 @@ be changed without touching the code.
 to a specific macro topic, the classifier was run again *without* the official topic: the
 primary topic matches the official one (or is a sub-module of it, e.g. Market Risk for SCR)
 in 81.4% of cases, and at least one assigned topic matches in 87.7%. The configuration was
-written while looking at this archive, so this is **not an independent test**; a manually
-labelled validation set with a held-out test split is the next step (see
-`scripts/build_validation_sample.py`).
+written while looking at this archive, so this is **not an independent test**.
+
+**Manual validation (in progress).** On the 100 `dev` records of the validation sheet, annotated
+following `docs/annotation_guide.md`: template extraction precision and recall 99.1%, cell
+precision 70.6% (ranges such as `C0010/R0010-R0120` are taken as cells), status 98%, primary topic
+66% (89% of the predicted primary topics are among the true topics). The dev labels were written by
+Claude, which also wrote the rules; the 50 `test` records will be annotated independently and
+evaluated once. Details in `reports/validation_dev.md`.
 
 ## Quick start
 
@@ -66,6 +71,8 @@ Run the tests with `python -m pytest`. The search parity test needs Node.js.
 | `scripts/run_pipeline.py` | Full pipeline on a downloaded export (`--acquired-on YYYY-MM-DD`, `--overrides`) |
 | `scripts/compare_snapshots.py` | Compare two exports directly (`old.xlsx new.xlsx --out changes.json`) |
 | `scripts/build_validation_sample.py` | Stratified annotation sheet for the manual validation set |
+| `scripts/check_source.py` | Checks whether EIOPA has published a new export (HEAD request, nothing downloaded) |
+| `scripts/evaluate_validation.py` | Evaluates the pipeline against the annotated sheet (`--split dev`, `--check-only`) |
 
 ## Repository layout
 
