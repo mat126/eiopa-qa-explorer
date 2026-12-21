@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 - 2026-12-21 (block 2 closed)
+
+Pipeline and classification unchanged (versions 0.2.0): the outputs of 0.2.0 stay valid.
 
 - `docs/roadmap.md`: blocks of work, status and acceptance targets.
 - The internal project document (`PROJECT_CONTEXT.md`) is no longer part of the repository.

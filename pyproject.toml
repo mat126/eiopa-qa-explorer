@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "eiopa-qa-explorer"
-version = "0.2.0"
+version = "0.2.1"
 description = "Catalogue, search and monitoring of the EIOPA Q&As on regulation"
 readme = "README.md"
 requires-python = ">=3.10"
