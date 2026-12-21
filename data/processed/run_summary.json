@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-21T09:19:07+00:00",
+ "generated_at": "2026-12-21T09:36:29+00:00",
  "snapshot": {
   "file": "eiopa-qa_2026-12-21_05aac8b1.xlsx",
   "sha256": "05aac8b153ede1daebea314b3f19dc79d526ead240035f076092852bff8b1415",
   "acquired_on": "2026-12-21",
   "size_bytes": 1316025,
-  "original_name": "eiopa-qa (2).xlsx",
+  "original_name": "eiopa-qa.xlsx",
   "source_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en",
   "already_present": false
  },

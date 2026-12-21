@@ -1,8 +1,8 @@
 # EIOPA Q&A Explorer - update report
 
-- Snapshot: `eiopa-qa_2026-12-21_6be79eea.xlsx` (acquired 2026-12-21, sha256 `6be79eeaca52...`)
+- Snapshot: `eiopa-qa_2026-12-18_6be79eea.xlsx` (acquired 2026-12-18, sha256 `6be79eeaca52...`)
 - Pipeline version: 0.1.0, classification version: 0.1.0
-- Generated at: 2026-12-21T08:02:40+00:00
+- Generated at: 2026-12-21T09:34:46+00:00
 
 ## Checks
 

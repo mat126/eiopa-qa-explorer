@@ -1,9 +1,9 @@
 [
  {
-  "run_at": "2026-12-21T08:02:40+00:00",
-  "snapshot_file": "eiopa-qa_2026-12-21_6be79eea.xlsx",
+  "run_at": "2026-12-21T09:34:46+00:00",
+  "snapshot_file": "eiopa-qa_2026-12-18_6be79eea.xlsx",
   "snapshot_sha256": "6be79eeaca522b71f47a55cdfddd0400ffad7d95e985ee689f7ca3f7583f0281",
-  "acquired_on": "2026-12-21",
+  "acquired_on": "2026-12-18",
   "records": 2812,
   "changes_file": null,
   "counts": null,
@@ -22,7 +22,7 @@
   }
  },
  {
-  "run_at": "2026-12-21T09:19:07+00:00",
+  "run_at": "2026-12-21T09:36:29+00:00",
   "snapshot_file": "eiopa-qa_2026-12-21_05aac8b1.xlsx",
   "snapshot_sha256": "05aac8b153ede1daebea314b3f19dc79d526ead240035f076092852bff8b1415",
   "acquired_on": "2026-12-21",

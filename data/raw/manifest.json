@@ -1,18 +1,18 @@
 {
   "snapshots": [
     {
+      "file": "eiopa-qa_2026-12-18_6be79eea.xlsx",
+      "sha256": "6be79eeaca522b71f47a55cdfddd0400ffad7d95e985ee689f7ca3f7583f0281",
+      "acquired_on": "2026-12-18",
+      "size_bytes": 1313832,
+      "original_name": "eiopa-qa.xlsx",
+      "source_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en"
+    },
+    {
       "file": "eiopa-qa_2026-12-21_05aac8b1.xlsx",
       "sha256": "05aac8b153ede1daebea314b3f19dc79d526ead240035f076092852bff8b1415",
       "acquired_on": "2026-12-21",
       "size_bytes": 1316025,
-      "original_name": "eiopa-qa (2).xlsx",
-      "source_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en"
-    },
-    {
-      "file": "eiopa-qa_2026-12-21_6be79eea.xlsx",
-      "sha256": "6be79eeaca522b71f47a55cdfddd0400ffad7d95e985ee689f7ca3f7583f0281",
-      "acquired_on": "2026-12-21",
-      "size_bytes": 1313832,
       "original_name": "eiopa-qa.xlsx",
       "source_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en"
     }

@@ -29,7 +29,7 @@ rules only** (no generative AI, no external services).
 All business rules live in `config/` (taxonomy, mappings, regular expressions, weights) and can
 be changed without touching the code.
 
-## Results on the first snapshot (21 December 2026)
+## Results on the first snapshot (18 December 2026)
 
 | Indicator | Value |
 |---|---:|

@@ -2,7 +2,7 @@
 
 - Snapshot: `eiopa-qa_2026-12-21_05aac8b1.xlsx` (acquired 2026-12-21, sha256 `05aac8b153ed...`)
 - Pipeline version: 0.1.0, classification version: 0.1.0
-- Generated at: 2026-12-21T09:19:07+00:00
+- Generated at: 2026-12-21T09:36:29+00:00
 
 ## Checks
 
