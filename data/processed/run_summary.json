@@ -1,16 +1,16 @@
 {
- "generated_at": "2026-12-21T08:02:40+00:00",
+ "generated_at": "2026-12-21T09:19:07+00:00",
  "snapshot": {
-  "file": "eiopa-qa_2026-12-21_6be79eea.xlsx",
-  "sha256": "6be79eeaca522b71f47a55cdfddd0400ffad7d95e985ee689f7ca3f7583f0281",
+  "file": "eiopa-qa_2026-12-21_05aac8b1.xlsx",
+  "sha256": "05aac8b153ede1daebea314b3f19dc79d526ead240035f076092852bff8b1415",
   "acquired_on": "2026-12-21",
-  "size_bytes": 1313832,
-  "original_name": "eiopa-qa.xlsx",
+  "size_bytes": 1316025,
+  "original_name": "eiopa-qa (2).xlsx",
   "source_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en",
-  "already_present": true
+  "already_present": false
  },
  "structure": {
-  "rows": 2812,
+  "rows": 2815,
   "columns": [
    "Question ID",
    "Submitted on",
@@ -46,7 +46,7 @@
     "check": "record_count",
     "passed": true,
     "critical": true,
-    "detail": "2812 processed records for 2812 source rows"
+    "detail": "2815 processed records for 2815 source rows"
    },
    {
     "check": "unique_record_keys",
@@ -105,8 +105,8 @@
   ]
  },
  "counts": {
-  "records": 2812,
-  "solvency_ii": 2422,
+  "records": 2815,
+  "solvency_ii": 2425,
   "rejected": 380,
   "partially_rejected": 1,
   "no_answer": 40,
@@ -117,29 +117,29 @@
   "review_required": 119,
   "id_collisions": 36,
   "exact_duplicates": 4,
-  "with_templates_detected": 1207,
-  "with_cells_detected": 221,
+  "with_templates_detected": 1208,
+  "with_cells_detected": 222,
   "with_cited_qas": 403
  },
- "classification_changes": null,
+ "classification_changes": 0,
  "overrides": null,
  "evaluation": {
   "heldout_official": {
    "description": "Records whose official QA Topic maps to a specific macro topic, classified again without the official topic. 'Primary accuracy': the predicted primary topic is one of the official macro topics or a sub-module of one (Market Risk for SCR); 'any-topic accuracy': at least one assigned topic is; 'coverage': a topic other than 'Other' is assigned. Development measure, not an independent test.",
    "overall": {
-    "n": 799,
-    "primary_accuracy": 0.814,
-    "any_accuracy": 0.877,
-    "coverage": 0.992,
-    "review_rate": 0.109
+    "n": 802,
+    "primary_accuracy": 0.812,
+    "any_accuracy": 0.875,
+    "coverage": 0.993,
+    "review_rate": 0.108
    },
    "by_family": {
     "Delegated Regulation": {
-     "n": 313,
-     "primary_accuracy": 0.802,
-     "any_accuracy": 0.856,
+     "n": 315,
+     "primary_accuracy": 0.797,
+     "any_accuracy": 0.851,
      "coverage": 0.987,
-     "review_rate": 0.166
+     "review_rate": 0.165
     },
     "DORA": {
      "n": 119,
@@ -149,9 +149,9 @@
      "review_rate": 0.0
     },
     "Reporting ITS": {
-     "n": 67,
-     "primary_accuracy": 0.448,
-     "any_accuracy": 0.836,
+     "n": 68,
+     "primary_accuracy": 0.456,
+     "any_accuracy": 0.838,
      "coverage": 1.0,
      "review_rate": 0.0
     },
@@ -244,8 +244,8 @@
   "template_agreement": {
    "description": "Share of records with a 3-level code in the official Template field whose templates are also found in the text. It is an agreement measure, not a precision/recall: the text may legitimately cite other templates.",
    "values": {
-    "records_with_template_field": 1240,
-    "records_with_3_level_code_in_field": 1223,
+    "records_with_template_field": 1241,
+    "records_with_3_level_code_in_field": 1224,
     "at_least_one_official_template_in_text": 0.845,
     "all_official_templates_in_text": 0.826,
     "records_with_templates_only_in_text": 157
@@ -265,12 +265,12 @@
   ],
   [
    "SCR",
-   349,
+   350,
    4
   ],
   [
    "Technical Provisions",
-   309,
+   311,
    12
   ],
   [
@@ -407,7 +407,7 @@
   ],
   [
    "keywords + official_topic",
-   153
+   155
   ],
   [
    "keywords + template_field",
@@ -514,11 +514,11 @@
    11
   ],
   [
-   "article_field + article_text + official_topic",
-   8
+   "official_topic + template_field + template_text",
+   9
   ],
   [
-   "official_topic + template_field + template_text",
+   "article_field + article_text + official_topic",
    8
   ],
   [

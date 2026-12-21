@@ -1,0 +1,23 @@
+{
+ "new": [
+  "3667",
+  "3658",
+  "3632"
+ ],
+ "removed": [],
+ "answer_modified": [],
+ "metadata_modified": [],
+ "rekeyed": [],
+ "unchanged": 2812,
+ "counts": {
+  "previous": 2812,
+  "current": 2815,
+  "new": 3,
+  "removed": 0,
+  "answer_modified": 0,
+  "metadata_modified": 0,
+  "unchanged": 2812
+ },
+ "previous_snapshot": "eiopa-qa_2026-12-21_6be79eea.xlsx",
+ "current_snapshot": "eiopa-qa_2026-12-21_05aac8b1.xlsx"
+}
