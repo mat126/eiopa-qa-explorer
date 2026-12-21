@@ -6,7 +6,7 @@ versions: each block is released when its checks pass.
 | Block | Content | Status |
 |---|---|---|
 | 1. First release | Acquisition, normalisation, status, extraction, classification, monitoring, exports, web app | Done (0.1.0) |
-| 2. Validation | Annotation guide, evaluation tools, manual validation set, rules revised on the dev split | In progress (0.2.0) |
+| 2. Validation | Annotation guide, evaluation tools, manual validation set, rules revised on the dev split | Measured; open points below |
 | 3. Semantic search and RAG export | Embeddings, related Q&As, natural-language search, export for RAG QRT | Planned |
 | 4. Automation | Scheduled download, update and publication | Planned |
 | 5. AI enrichment | Titles, summaries and translations with an approved AI service | Optional |
@@ -34,26 +34,32 @@ Snapshots so far: 18 December 2026 (2,812 Q&As) and 21 December 2026 (3 new Q&As
 | Evaluation script with confidence intervals and agreement between annotators | Done (0.1.1) |
 | 100 `dev` Q&As annotated | Done |
 | Rules revised on the `dev` split | Done (0.2.0) |
-| 50 `test` Q&As annotated blind by an independent annotator | To do |
-| ~20 `dev` Q&As annotated again, for the agreement between annotators | To do |
-| Final measure on the `test` split, once | To do |
+| 50 `test` Q&As annotated by a second annotator | Done |
+| 20 `dev` Q&As annotated again, for the agreement between annotators | Done (kappa 0.83) |
+| Final measure on the `test` split, once | Done (classification 0.2.0) |
 | Review of the applicability of the references marked "to verify" | To do |
 | Article mapping of Directive 2009/138/EC checked against the text | To do |
 
 Dev measures (optimistic: rules revised on the same split): primary topic 81%, primary topic
 among the true topics 93%, templates 99.1%, cell precision 83.7%, status 100%.
 
+Test measures (50 records, evaluated once): templates 100% / 100%, cells 100% / 67% (9 cells),
+primary topic 76% (95% CI 63-86%), primary topic among the true topics 96%, topics multi-label
+precision 86% and recall 85%, status 98%.
+
 ### Acceptance targets
 
 | Measure | Target |
 |---|---:|
 | Preservation of records and official texts | 100% |
-| Template extraction precision / recall | >= 98% / >= 95% |
-| Macro topic precision | >= 90% |
+| Template extraction precision / recall | >= 98% / >= 95% (test: 100% / 100%, met) |
+| Macro topic precision | >= 90% (test: 86%, not met) |
 | Change detection | 100% on tests |
 | Update errors not reported | 0 |
 
 The targets are checked on the `test` split. Uncertain classifications are flagged, not forced.
+The macro topic target is not met: improving it needs a new `test` sample, because the current
+one has been used.
 
 ## Block 3 - Semantic search and RAG export (planned)
 

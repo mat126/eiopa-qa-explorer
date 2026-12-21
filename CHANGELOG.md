@@ -5,6 +5,9 @@
 - `docs/roadmap.md`: blocks of work, status and acceptance targets.
 - The internal project document (`PROJECT_CONTEXT.md`) is no longer part of the repository.
 - `.gitignore`: local development files excluded.
+- Validation: 50 `test` records and 20 `dev` records (agreement) annotated by a second annotator;
+  final measure on the `test` split in `reports/validation_test.md` (classification 0.2.0).
+- `evaluate_validation.py` accepts cells with a 4-level template (`S.25.02.04 R0220/C0100`).
 
 ## 0.2.0 - 2026-12-21 (block 2, rules revised on the dev split)
 

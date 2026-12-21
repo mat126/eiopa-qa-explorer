@@ -103,7 +103,7 @@ def template_agreement(records: list[dict]) -> dict:
 STATUS_VALUES = {"answered", "rejected", "partially_rejected", "no_answer"}
 APPLICABILITY_VALUES = {"in_force", "repealed", "mixed", "to_verify"}
 TEMPLATE_RE = re.compile(r"^(SR|SE|S|E|FC|PFE|PF|PP|EP)\.\d{2}(\.\d{2})?$")
-CELL_RE = re.compile(r"^(?:(?P<t>[A-Z]{1,3}\.\d{2}\.\d{2})\s+)?(?P<r>R\d{4})/(?P<c>C\d{4})$")
+CELL_RE = re.compile(r"^(?:(?P<t>[A-Z]{1,3}\.\d{2}\.\d{2})(?:\.\d{2}){0,2}\s+)?(?P<r>R\d{4})/(?P<c>C\d{4})$")
 
 
 def _blank(v) -> bool:

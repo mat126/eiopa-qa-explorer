@@ -98,3 +98,11 @@ Flagged: 15; flagged and wrong: 3; wrong but not flagged: 4.
 | investments | counterparty_risk | 1 |
 | technical_provisions | disclosure | 1 |
 | market_risk | balance_sheet | 1 |
+
+## Agreement between annotators (primary topic)
+
+n = 20; raw agreement 85.0% (17/20; 95% CI 64.0%-94.8%); Cohen's kappa 0.829
+
+- 1571: investments / market_risk
+- 2608: other / dora
+- 897: underwriting_risk / reporting

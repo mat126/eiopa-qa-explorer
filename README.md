@@ -48,12 +48,22 @@ primary topic matches the official one (or is a sub-module of it, e.g. Market Ri
 in 83.7% of cases, and at least one assigned topic matches in 87.4%. The configuration was
 written while looking at this archive, so this is **not an independent test**.
 
-**Manual validation (in progress).** On the 100 `dev` records of the validation sheet, annotated
-following `docs/annotation_guide.md`: template extraction precision and recall 99.1%, cell
-precision 83.7% and recall 97.3%, status 100%, primary topic 81% (95% CI 72-88%; 93% of the
-predicted primary topics are among the true topics). The rules were revised on this split and the
-dev labels were written by Claude, which also wrote the rules: these numbers are optimistic. The
-50 `test` records will be annotated independently and evaluated once. Details in `reports/validation_dev.md`.
+**Manual validation.** The rules were revised on 100 `dev` records and then evaluated **once** on
+50 held-out `test` records annotated by a second annotator following `docs/annotation_guide.md`
+(95% Wilson intervals; with 50 records they are wide):
+
+| Measure (test, n = 50) | Value |
+|---|---:|
+| Template extraction precision / recall | 100% / 100% (49 templates) |
+| Cell precision / recall | 100% / 67% (9 cells) |
+| Primary topic | 76% (95% CI 63-86%) |
+| Primary topic among the true topics | 96% |
+| Topics, multi-label precision / recall | 86% / 85% |
+| Status | 98% |
+
+Agreement between the two annotators on 20 `dev` records: 85% on the primary topic, Cohen's
+kappa 0.83. Most primary-topic errors are on the boundary between "how to fill a template" and
+"reporting mechanics" (rules 2 and 3 of the guide). Details in `reports/validation_test.md`.
 
 ## Quick start
 
