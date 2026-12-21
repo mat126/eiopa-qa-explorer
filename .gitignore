@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+.DS_Store
+
+# Generated datasets: rebuilt by the pipeline (the previous snapshot is rebuilt from data/raw)
+data/processed/qa_records.json
+data/processed/qa_records.parquet
+data/processed/qa_records.xlsx
+
+# Local downloads
+/eiopa-qa.xlsx
+*.tmp
+~$*.xlsx

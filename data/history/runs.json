@@ -1,0 +1,24 @@
+[
+ {
+  "run_at": "2026-12-21T08:02:40+00:00",
+  "snapshot_file": "eiopa-qa_2026-12-21_6be79eea.xlsx",
+  "snapshot_sha256": "6be79eeaca522b71f47a55cdfddd0400ffad7d95e985ee689f7ca3f7583f0281",
+  "acquired_on": "2026-12-21",
+  "records": 2812,
+  "changes_file": null,
+  "counts": null,
+  "versions": {
+   "pipeline": "0.1.0",
+   "classification": "0.1.0",
+   "taxonomy": "0.1.0",
+   "regulations": "0.1.0",
+   "topic_mapping": "0.1.0",
+   "template_mapping": "0.1.0",
+   "status_rules": "0.1.0",
+   "keywords": "0.1.0",
+   "query_synonyms_it": "0.1.0",
+   "extraction_rules": "0.1.0",
+   "article_mapping": "0.1.0"
+  }
+ }
+]

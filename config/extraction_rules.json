@@ -1,0 +1,31 @@
+{
+  "version": "0.1.0",
+  "note": "Regular expressions for deterministic extraction. Case-insensitive unless stated. Template codes follow the format of qrt_rag.codes (S.06.02, SR.25.01.01) extended with the prefixes found in the EIOPA archive (FC, PF, PFE, PP, EP).",
+  "template": "\\b(SR|SE|S|E|FC|PFE|PF|PP|EP)\\.\\s?(\\d{2})\\.(\\d{2})(?:\\.(\\d{2}))?(?:\\.(\\d{2}))?\\b",
+  "template_field_item": "^(SR|SE|S|E|FC|PFE|PF|PP|EP)\\.(\\d{2})(?:\\.(\\d{2}))?(?:\\.(\\d{2}))?$",
+  "row": "\\bR\\d{4}\\b",
+  "column": "\\bC\\d{4}\\b",
+  "dimension": "\\bZ\\d{4}\\b",
+  "cell_pair": "\\b(R\\d{4})\\s*[/,;]?\\s*(C\\d{4})\\b|\\b(C\\d{4})\\s*[/,;]?\\s*(R\\d{4})\\b",
+  "template_qualified_code": "\\b((?:SR|SE|S|E|FC|PF|PFE|PP|EP)\\.\\d{2}\\.\\d{2}(?:\\.\\d{2}){0,2})[.\\s]\\s?([RC]\\d{4})(?:\\s*[/,]?\\s*([RC]\\d{4}))?\\b",
+  "cell_template_window": 80,
+  "article": "\\b(?:Articles?|Art\\.)\\s*(\\d{1,3}(?![\\d/])[a-z]?(?:\\s*\\(\\s*\\d{1,2}[a-z]?\\s*\\))?(?:\\s*\\(\\s*[a-z]{1,4}\\s*\\))?)",
+  "article_list_continuation": "^(?:\\s*(?:,|and|to|-|–)\\s*(\\d{1,3}(?![\\d/])[a-z]?(?:\\s*\\(\\s*\\d{1,2}[a-z]?\\s*\\))?))",
+  "regulation_number": "(?:\\(EU\\)\\s*(?:No\\.?\\s*)?|Regulation\\s+(?:\\(EU\\)\\s*)?(?:No\\.?\\s*)?|Directive\\s+(?:\\(EU\\)\\s*)?(?:No\\.?\\s*)?)(\\d{4}/\\d{1,4}|\\d{1,4}/\\d{4})",
+  "qa_citation": "\\bQ&As?\\s*(?:No\\.?\\s*|ID\\s*|nr\\.?\\s*|#\\s*)?((?:DORA|FICOD)\\s?\\d{1,4}|\\d{2,4})((?:\\s*(?:,|and|&)\\s*(?:\\d{3,4}))*)",
+  "qa_citation_bare": "\\b(?:answered|addressed|explained|dealt\\s+with|clarified)\\s+(?:already\\s+)?in\\s+(\\d{3,4})\\s+-\\s",
+  "taxonomy_version": "(?:\\b(?:taxonomy|DPM|XBRL)\\b[^.\\d]{0,20}v?(\\d\\.\\d{1,2}\\.\\d{1,2})\\b)|(?:\\b(\\d\\.\\d{1,2}\\.\\d{1,2})\\s*(?:taxonomy|DPM|XBRL)\\b)",
+  "validation_rule": "\\b((?:BV|TV|EV|PV)\\s?-?\\d{2,4}(?:[-_]\\d{1,2})?)\\b",
+  "scope_group": "(?<!risk )(?<!homogeneous )\\bgroups?\\b(?!\\s+of\\b)|\\bconsolidat|\\bmethod\\s+[12]\\b|deduction\\s+and\\s+aggregation|group\\s+supervisor|\\bparent\\s+undertaking",
+  "scope_individual": "\\bsolo\\b|\\bindividual\\s+(?:undertaking|level|reporting|entity|entities)|\\bstand-alone\\b",
+  "group_templates": [
+    "S.32",
+    "S.33",
+    "S.34",
+    "S.35",
+    "S.36",
+    "S.37"
+  ],
+  "frequency_quarterly": "\\bquarterly\\b|\\bquarter\\b",
+  "frequency_annual": "\\bannual(?:ly)?\\b|\\byearly\\b|\\byear-end\\b"
+}

@@ -1,0 +1,714 @@
+{
+  "version": "0.1.0",
+  "note": "English keyword dictionaries (regular expressions, case-insensitive, matched on word boundaries). 'terms' are evidence for the macro topic; 'subtopics' terms assign the subtopic and also count as evidence for the macro. Keep terms specific: generic words create false positives.",
+  "macros": {
+    "balance_sheet": {
+      "terms": [
+        "balance sheet",
+        "statutory accounts?",
+        "solvency ii value",
+        "valuation of assets",
+        "IFRS",
+        "goodwill",
+        "intangible assets?",
+        "property, plant",
+        "deferred tax(?:es| assets?| liabilit(?:y|ies))",
+        "contingent liabilit(?:y|ies)",
+        "off-balance"
+      ],
+      "subtopics": {
+        "Assets": [
+          "intangible assets?",
+          "property, plant",
+          "cash and cash equivalents"
+        ],
+        "Liabilities": [
+          "contingent liabilit(?:y|ies)",
+          "subordinated liabilit(?:y|ies)",
+          "pension benefit obligations?"
+        ],
+        "Valuation": [
+          "valuation of assets",
+          "fair value",
+          "quoted market prices?",
+          "alternative valuation"
+        ],
+        "Deferred taxes": [
+          "deferred tax(?:es| assets?| liabilit(?:y|ies))"
+        ]
+      }
+    },
+    "investments": {
+      "terms": [
+        "CIC(?: code)?",
+        "ISIN",
+        "list of assets",
+        "collective investment undertakings?",
+        "CIUs?",
+        "look-?through",
+        "asset id(?:entification)?",
+        "investment funds?",
+        "bonds?",
+        "equit(?:y|ies) (?:holdings?|instruments?)",
+        "derivatives?",
+        "securities lending",
+        "repos?",
+        "collateral",
+        "structured products?",
+        "unit-linked assets?",
+        "loans and mortgages",
+        "mortgages?"
+      ],
+      "subtopics": {
+        "CIC": [
+          "CIC(?: code)?"
+        ],
+        "ISIN and identification codes": [
+          "ISIN",
+          "asset id(?:entification)?(?: code)?",
+          "LEI code",
+          "CUSIP",
+          "SEDOL"
+        ],
+        "Funds and CIU": [
+          "collective investment undertakings?",
+          "CIUs?",
+          "investment funds?",
+          "UCITS"
+        ],
+        "Look-through": [
+          "look-?through"
+        ],
+        "Derivatives": [
+          "derivatives?",
+          "swaps?",
+          "options? contracts?"
+        ],
+        "Collateral and securities lending": [
+          "securities lending",
+          "repos?",
+          "repurchase agreements?",
+          "collateral"
+        ]
+      }
+    },
+    "technical_provisions": {
+      "terms": [
+        "technical provisions?",
+        "best estimate",
+        "risk margin",
+        "recoverables?",
+        "contract boundar(?:y|ies)",
+        "lines? of business",
+        "LoBs?",
+        "claims? (?:provisions?|triangles?)",
+        "premium provisions?",
+        "cash[- ]flows? projection",
+        "projection of (?:future )?cash[- ]flows?",
+        "transitional (?:deduction|measure) on technical provisions",
+        "unbundling"
+      ],
+      "subtopics": {
+        "Best Estimate": [
+          "best estimate"
+        ],
+        "Risk Margin": [
+          "risk margin"
+        ],
+        "Recoverables": [
+          "recoverables?",
+          "reinsurance recoverables?"
+        ],
+        "Contract boundaries": [
+          "contract boundar(?:y|ies)"
+        ],
+        "Lines of business": [
+          "lines? of business",
+          "LoBs?",
+          "unbundling"
+        ],
+        "Claims triangles": [
+          "claims? triangles?",
+          "development years?"
+        ],
+        "Transitional measures": [
+          "transitional (?:deduction|measure)s?"
+        ]
+      }
+    },
+    "own_funds": {
+      "terms": [
+        "own funds",
+        "tier [123]",
+        "tiering",
+        "reconciliation reserve",
+        "ancillary own funds",
+        "eligible own funds",
+        "subordinated liabilit(?:y|ies)",
+        "excess of assets over liabilities",
+        "ring-?fenced funds?",
+        "foreseeable dividends?",
+        "basic own funds",
+        "restricted tier"
+      ],
+      "subtopics": {
+        "Tiering": [
+          "tier [123]",
+          "tiering",
+          "restricted tier"
+        ],
+        "Eligibility": [
+          "eligible own funds",
+          "eligibility"
+        ],
+        "Ancillary Own Funds": [
+          "ancillary own funds"
+        ],
+        "Reconciliation reserve": [
+          "reconciliation reserve"
+        ],
+        "Ring-fenced funds": [
+          "ring-?fenced funds?",
+          "RFFs?"
+        ],
+        "Participations": [
+          "participations?",
+          "related undertakings?"
+        ]
+      }
+    },
+    "scr": {
+      "terms": [
+        "SCR",
+        "solvency capital requirement",
+        "standard formula",
+        "internal models?",
+        "partial internal model",
+        "loss-?absorbing capacity",
+        "LAC ?DT",
+        "operational risk",
+        "diversification",
+        "undertaking-specific parameters?",
+        "USPs?",
+        "simplified calculations?",
+        "simplifications?",
+        "capital add-?on",
+        "basic solvency capital requirement",
+        "BSCR"
+      ],
+      "subtopics": {
+        "Standard Formula": [
+          "standard formula"
+        ],
+        "Internal Models": [
+          "internal models?",
+          "partial internal model"
+        ],
+        "Operational risk": [
+          "operational risk"
+        ],
+        "Loss-absorbing capacity": [
+          "loss-?absorbing capacity",
+          "LAC ?DT",
+          "LAC ?TP"
+        ],
+        "Simplifications": [
+          "simplified calculations?",
+          "simplifications?"
+        ],
+        "Undertaking-specific parameters": [
+          "undertaking-specific parameters?",
+          "USPs?"
+        ]
+      }
+    },
+    "market_risk": {
+      "terms": [
+        "market risk",
+        "equity risk",
+        "spread risk",
+        "interest rate risk",
+        "currency risk",
+        "property risk",
+        "concentration risk",
+        "symmetric adjustment",
+        "duration-based",
+        "type [12] equit(?:y|ies)",
+        "strategic participations?",
+        "long-term equity",
+        "credit quality steps?"
+      ],
+      "subtopics": {
+        "Equity": [
+          "equity risk",
+          "type [12] equit(?:y|ies)",
+          "symmetric adjustment",
+          "long-term equity",
+          "strategic participations?"
+        ],
+        "Spread": [
+          "spread risk",
+          "credit quality steps?",
+          "modified duration"
+        ],
+        "Interest Rate": [
+          "interest rate risk"
+        ],
+        "Currency": [
+          "currency risk"
+        ],
+        "Property": [
+          "property risk"
+        ],
+        "Concentration": [
+          "concentration risk",
+          "market risk concentrations?"
+        ]
+      }
+    },
+    "underwriting_risk": {
+      "terms": [
+        "underwriting risk",
+        "life underwriting",
+        "non-life underwriting",
+        "health underwriting",
+        "lapse risk",
+        "mortality risk",
+        "longevity risk",
+        "disability",
+        "morbidity",
+        "expense risk",
+        "revision risk",
+        "catastrophe risk",
+        "cat risk",
+        "premium and reserve risk",
+        "natural catastrophe",
+        "man-made catastrophe"
+      ],
+      "subtopics": {
+        "Life": [
+          "life underwriting",
+          "mortality risk",
+          "longevity risk",
+          "revision risk"
+        ],
+        "Non-Life": [
+          "non-life underwriting",
+          "premium and reserve risk"
+        ],
+        "Health": [
+          "health underwriting",
+          "SLT health",
+          "NSLT health",
+          "disability",
+          "morbidity"
+        ],
+        "Catastrophe": [
+          "catastrophe risk",
+          "cat risk",
+          "natural catastrophe",
+          "man-made catastrophe"
+        ],
+        "Lapse": [
+          "lapse risk",
+          "lapses?",
+          "mass lapse"
+        ]
+      }
+    },
+    "counterparty_risk": {
+      "terms": [
+        "counterparty default risk",
+        "counterparty risk",
+        "type [12] exposures?",
+        "loss-given-default",
+        "LGD",
+        "risk-mitigating effect"
+      ],
+      "subtopics": {
+        "Type 1": [
+          "type 1 exposures?"
+        ],
+        "Type 2": [
+          "type 2 exposures?"
+        ]
+      }
+    },
+    "mcr": {
+      "terms": [
+        "MCR",
+        "minimum capital requirement",
+        "linear MCR",
+        "absolute floor",
+        "combined MCR",
+        "notional MCR"
+      ],
+      "subtopics": {
+        "Calculation": [
+          "linear MCR",
+          "combined MCR",
+          "notional MCR"
+        ],
+        "Absolute Floor": [
+          "absolute floor"
+        ]
+      }
+    },
+    "group_solvency": {
+      "terms": [
+        "group solvency",
+        "group supervision",
+        "consolidation",
+        "consolidated data",
+        "method 1",
+        "method 2",
+        "deduction and aggregation",
+        "intra-group transactions?",
+        "IGTs?",
+        "risk concentrations?",
+        "participating undertaking",
+        "group SCR",
+        "scope of the group",
+        "parent undertaking",
+        "mixed-activity"
+      ],
+      "subtopics": {
+        "Consolidation": [
+          "consolidation",
+          "consolidated data"
+        ],
+        "Method 1": [
+          "method 1",
+          "accounting consolidation"
+        ],
+        "Method 2": [
+          "method 2",
+          "deduction and aggregation"
+        ],
+        "Scope of the group": [
+          "scope of the group",
+          "undertakings in the scope"
+        ],
+        "Intra-group transactions": [
+          "intra-group transactions?",
+          "IGTs?"
+        ],
+        "Risk concentration": [
+          "risk concentrations?"
+        ]
+      }
+    },
+    "reinsurance": {
+      "terms": [
+        "reinsurance (?:programme|program|contracts?|treaty|treaties|cessions?)",
+        "outgoing reinsurance",
+        "reinsurers?",
+        "facultative",
+        "special purpose vehicles?",
+        "SPVs?",
+        "finite reinsurance",
+        "ceded",
+        "cedant",
+        "retrocession"
+      ],
+      "subtopics": {
+        "Outgoing reinsurance": [
+          "outgoing reinsurance",
+          "ceded",
+          "reinsurance programme"
+        ],
+        "Facultative": [
+          "facultative"
+        ],
+        "Special purpose vehicles": [
+          "special purpose vehicles?",
+          "SPVs?"
+        ],
+        "Finite reinsurance": [
+          "finite reinsurance"
+        ]
+      }
+    },
+    "risk_free_rates": {
+      "terms": [
+        "risk-?free (?:interest )?rates?",
+        "RFR",
+        "volatility adjustment",
+        "VA",
+        "matching adjustment",
+        "MA",
+        "extrapolation",
+        "ultimate forward rate",
+        "UFR",
+        "last liquid point",
+        "LLP",
+        "credit risk adjustment",
+        "currency adjustment",
+        "transitional measure on the risk-free",
+        "long[- ]term guarantee",
+        "LTG"
+      ],
+      "subtopics": {
+        "VA": [
+          "volatility adjustment",
+          "VA"
+        ],
+        "MA": [
+          "matching adjustment",
+          "MA"
+        ],
+        "Extrapolation": [
+          "extrapolation",
+          "ultimate forward rate",
+          "UFR",
+          "last liquid point",
+          "LLP"
+        ],
+        "Credit and currency adjustment": [
+          "credit risk adjustment",
+          "currency adjustment"
+        ],
+        "LTG measures": [
+          "long[- ]term guarantee",
+          "LTG"
+        ]
+      }
+    },
+    "reporting": {
+      "terms": [
+        "QRTs?",
+        "quantitative reporting templates?",
+        "reporting templates?",
+        "log files?",
+        "reporting instructions",
+        "regular supervisory report",
+        "RSR",
+        "reporting deadlines?",
+        "reference date",
+        "financial stability reporting",
+        "narrative reporting",
+        "LEI"
+      ],
+      "subtopics": {
+        "QRT": [
+          "QRTs?",
+          "quantitative reporting templates?",
+          "log files?"
+        ],
+        "Frequency": [
+          "quarterly reporting",
+          "annual reporting",
+          "reporting deadlines?"
+        ],
+        "Financial stability reporting": [
+          "financial stability reporting"
+        ],
+        "Narrative reporting": [
+          "narrative reporting",
+          "regular supervisory report",
+          "RSR"
+        ],
+        "Identifiers": [
+          "LEI",
+          "legal entity identifier",
+          "specific code"
+        ]
+      }
+    },
+    "disclosure": {
+      "terms": [
+        "SFCR",
+        "solvency and financial condition report",
+        "public disclosure",
+        "publicly disclosed?",
+        "public templates?"
+      ],
+      "subtopics": {
+        "SFCR": [
+          "SFCR",
+          "solvency and financial condition report"
+        ],
+        "Public Templates": [
+          "public templates?",
+          "publicly disclosed?"
+        ]
+      }
+    },
+    "governance": {
+      "terms": [
+        "ORSA",
+        "own risk and solvency assessment",
+        "system of governance",
+        "risk management (?:function|system)",
+        "key functions?",
+        "actuarial function",
+        "compliance function",
+        "internal audit",
+        "outsourcing",
+        "fit and proper",
+        "remuneration",
+        "prudent person"
+      ],
+      "subtopics": {
+        "ORSA": [
+          "ORSA",
+          "own risk and solvency assessment"
+        ],
+        "Risk Management": [
+          "risk management (?:function|system)",
+          "prudent person"
+        ],
+        "Key functions": [
+          "key functions?",
+          "actuarial function",
+          "compliance function",
+          "internal audit"
+        ],
+        "Outsourcing": [
+          "outsourcing"
+        ]
+      }
+    },
+    "data_quality": {
+      "terms": [
+        "validations?",
+        "validation rules?",
+        "filing rules?",
+        "BV\\d{2,4}",
+        "EV\\d{2,4}",
+        "blocking",
+        "non-blocking"
+      ],
+      "subtopics": {
+        "Validations": [
+          "validations?",
+          "validation rules?",
+          "BV\\d{2,4}",
+          "EV\\d{2,4}"
+        ],
+        "Filing Rules": [
+          "filing rules?"
+        ]
+      }
+    },
+    "taxonomy_xbrl": {
+      "terms": [
+        "XBRL",
+        "taxonomy (?:release|version)",
+        "taxonomy \\d",
+        "DPM",
+        "data point model",
+        "xbrli",
+        "instance documents?",
+        "hotfix"
+      ],
+      "subtopics": {
+        "DPM": [
+          "DPM",
+          "data point model"
+        ],
+        "XBRL": [
+          "XBRL",
+          "xbrli",
+          "instance documents?"
+        ]
+      }
+    },
+    "regulatory_changes": {
+      "terms": [
+        "solvency ii review",
+        "2025/2",
+        "amending directive",
+        "transitional provisions?",
+        "entry into application",
+        "phasing-in",
+        "first application"
+      ],
+      "subtopics": {
+        "Solvency II Review": [
+          "solvency ii review",
+          "2025/2",
+          "amending directive"
+        ],
+        "Transition": [
+          "transitional provisions?",
+          "entry into application",
+          "phasing-in",
+          "first application"
+        ]
+      }
+    },
+    "dora": {
+      "terms": [
+        "DORA",
+        "digital operational resilience",
+        "ICT third-party",
+        "register of information",
+        "ICT-related incidents?",
+        "ICT risk",
+        "TLPT",
+        "critical ICT third-party",
+        "CTPPs?"
+      ],
+      "subtopics": {}
+    },
+    "insurance_distribution": {
+      "terms": [
+        "IDD",
+        "insurance distribution",
+        "intermediar(?:y|ies)",
+        "ancillary insurance intermediar(?:y|ies)",
+        "demands and needs",
+        "IPID",
+        "product oversight",
+        "POG",
+        "inducements?",
+        "suitability",
+        "appropriateness",
+        "cross-selling"
+      ],
+      "subtopics": {}
+    },
+    "priips": {
+      "terms": [
+        "PRIIPs?",
+        "key information document",
+        "KIDs?"
+      ],
+      "subtopics": {}
+    },
+    "pepp": {
+      "terms": [
+        "PEPP",
+        "pan-european personal pension"
+      ],
+      "subtopics": {}
+    },
+    "iorp_pensions": {
+      "terms": [
+        "IORPs?",
+        "occupational pensions?",
+        "pension funds?",
+        "institutions for occupational retirement provision"
+      ],
+      "subtopics": {}
+    },
+    "financial_conglomerates": {
+      "terms": [
+        "financial conglomerates?",
+        "FICOD"
+      ],
+      "subtopics": {}
+    },
+    "sustainable_finance": {
+      "terms": [
+        "SFDR",
+        "taxonomy regulation",
+        "taxonomy-aligned",
+        "sustainability (?:risks?|factors?|preferences)",
+        "ESG"
+      ],
+      "subtopics": {}
+    }
+  }
+}

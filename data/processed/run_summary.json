@@ -1,0 +1,629 @@
+{
+ "generated_at": "2026-12-21T08:02:40+00:00",
+ "snapshot": {
+  "file": "eiopa-qa_2026-12-21_6be79eea.xlsx",
+  "sha256": "6be79eeaca522b71f47a55cdfddd0400ffad7d95e985ee689f7ca3f7583f0281",
+  "acquired_on": "2026-12-21",
+  "size_bytes": 1313832,
+  "original_name": "eiopa-qa.xlsx",
+  "source_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en",
+  "already_present": true
+ },
+ "structure": {
+  "rows": 2812,
+  "columns": [
+   "Question ID",
+   "Submitted on",
+   "Answered on",
+   "Regulation Reference",
+   "QA Topic",
+   "Article",
+   "Template",
+   "Question",
+   "Background of the question",
+   "EIOPA Answer"
+  ],
+  "missing_columns": [],
+  "extra_columns": []
+ },
+ "versions": {
+  "pipeline": "0.1.0",
+  "classification": "0.1.0",
+  "taxonomy": "0.1.0",
+  "regulations": "0.1.0",
+  "topic_mapping": "0.1.0",
+  "template_mapping": "0.1.0",
+  "status_rules": "0.1.0",
+  "keywords": "0.1.0",
+  "query_synonyms_it": "0.1.0",
+  "extraction_rules": "0.1.0",
+  "article_mapping": "0.1.0"
+ },
+ "checks": {
+  "passed": true,
+  "checks": [
+   {
+    "check": "record_count",
+    "passed": true,
+    "critical": true,
+    "detail": "2812 processed records for 2812 source rows"
+   },
+   {
+    "check": "unique_record_keys",
+    "passed": true,
+    "critical": true,
+    "detail": "0 duplicated record keys"
+   },
+   {
+    "check": "identifiers_present",
+    "passed": true,
+    "critical": true,
+    "detail": "0 records without any identifier"
+   },
+   {
+    "check": "text_preserved_question",
+    "passed": true,
+    "critical": true,
+    "detail": "0 records whose visible text differs from the source"
+   },
+   {
+    "check": "text_preserved_background",
+    "passed": true,
+    "critical": true,
+    "detail": "0 records whose visible text differs from the source"
+   },
+   {
+    "check": "text_preserved_answer",
+    "passed": true,
+    "critical": true,
+    "detail": "0 records whose visible text differs from the source"
+   },
+   {
+    "check": "dates_parsed",
+    "passed": true,
+    "critical": false,
+    "detail": "0 records with a missing or unreadable date"
+   },
+   {
+    "check": "regulations_known",
+    "passed": true,
+    "critical": false,
+    "detail": "0 regulation references not in regulations.json"
+   },
+   {
+    "check": "topics_known",
+    "passed": true,
+    "critical": false,
+    "detail": "0 QA Topic values not in topic_mapping.json"
+   },
+   {
+    "check": "templates_field_parsed",
+    "passed": true,
+    "critical": false,
+    "detail": "0 unreadable items in the Template field"
+   }
+  ]
+ },
+ "counts": {
+  "records": 2812,
+  "solvency_ii": 2422,
+  "rejected": 380,
+  "partially_rejected": 1,
+  "no_answer": 40,
+  "without_official_topic": 1276,
+  "without_official_topic_classified": 1268,
+  "repealed_regulation": 1109,
+  "answer_date_not_reliable": 1140,
+  "review_required": 119,
+  "id_collisions": 36,
+  "exact_duplicates": 4,
+  "with_templates_detected": 1207,
+  "with_cells_detected": 221,
+  "with_cited_qas": 403
+ },
+ "classification_changes": null,
+ "overrides": null,
+ "evaluation": {
+  "heldout_official": {
+   "description": "Records whose official QA Topic maps to a specific macro topic, classified again without the official topic. 'Primary accuracy': the predicted primary topic is one of the official macro topics or a sub-module of one (Market Risk for SCR); 'any-topic accuracy': at least one assigned topic is; 'coverage': a topic other than 'Other' is assigned. Development measure, not an independent test.",
+   "overall": {
+    "n": 799,
+    "primary_accuracy": 0.814,
+    "any_accuracy": 0.877,
+    "coverage": 0.992,
+    "review_rate": 0.109
+   },
+   "by_family": {
+    "Delegated Regulation": {
+     "n": 313,
+     "primary_accuracy": 0.802,
+     "any_accuracy": 0.856,
+     "coverage": 0.987,
+     "review_rate": 0.166
+    },
+    "DORA": {
+     "n": 119,
+     "primary_accuracy": 0.933,
+     "any_accuracy": 0.933,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "Reporting ITS": {
+     "n": 67,
+     "primary_accuracy": 0.448,
+     "any_accuracy": 0.836,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "Insurance Distribution": {
+     "n": 65,
+     "primary_accuracy": 0.985,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "Solvency II Directive": {
+     "n": 52,
+     "primary_accuracy": 0.577,
+     "any_accuracy": 0.577,
+     "coverage": 0.981,
+     "review_rate": 0.577
+    },
+    "Risk-Free Rates and technical information": {
+     "n": 45,
+     "primary_accuracy": 1.0,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "EIOPA Guidelines": {
+     "n": 37,
+     "primary_accuracy": 0.703,
+     "any_accuracy": 0.784,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "Financial Conglomerates": {
+     "n": 30,
+     "primary_accuracy": 1.0,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "PRIIPs": {
+     "n": 23,
+     "primary_accuracy": 1.0,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "IORP and Pensions": {
+     "n": 18,
+     "primary_accuracy": 1.0,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "PEPP": {
+     "n": 15,
+     "primary_accuracy": 1.0,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "Other": {
+     "n": 10,
+     "primary_accuracy": 0.5,
+     "any_accuracy": 0.8,
+     "coverage": 0.9,
+     "review_rate": 0.5
+    },
+    "Disclosure ITS": {
+     "n": 2,
+     "primary_accuracy": 0.5,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "Sustainable Finance": {
+     "n": 2,
+     "primary_accuracy": 0.0,
+     "any_accuracy": 0.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    },
+    "Other Solvency II implementing acts": {
+     "n": 1,
+     "primary_accuracy": 1.0,
+     "any_accuracy": 1.0,
+     "coverage": 1.0,
+     "review_rate": 0.0
+    }
+   }
+  },
+  "template_agreement": {
+   "description": "Share of records with a 3-level code in the official Template field whose templates are also found in the text. It is an agreement measure, not a precision/recall: the text may legitimately cite other templates.",
+   "values": {
+    "records_with_template_field": 1240,
+    "records_with_3_level_code_in_field": 1223,
+    "at_least_one_official_template_in_text": 0.845,
+    "all_official_templates_in_text": 0.826,
+    "records_with_templates_only_in_text": 157
+   }
+  }
+ },
+ "by_primary_topic": [
+  [
+   "Investments",
+   398,
+   10
+  ],
+  [
+   "Reporting",
+   352,
+   0
+  ],
+  [
+   "SCR",
+   349,
+   4
+  ],
+  [
+   "Technical Provisions",
+   309,
+   12
+  ],
+  [
+   "Group Solvency",
+   143,
+   4
+  ],
+  [
+   "Own Funds",
+   143,
+   4
+  ],
+  [
+   "ICT and Operational Resilience (DORA)",
+   141,
+   1
+  ],
+  [
+   "Risk Free Rates",
+   129,
+   3
+  ],
+  [
+   "Insurance Distribution (IDD)",
+   125,
+   8
+  ],
+  [
+   "Balance Sheet",
+   124,
+   2
+  ],
+  [
+   "Market Risk",
+   99,
+   4
+  ],
+  [
+   "Underwriting Risk",
+   94,
+   6
+  ],
+  [
+   "Reinsurance",
+   81,
+   2
+  ],
+  [
+   "Data Quality",
+   58,
+   0
+  ],
+  [
+   "Other",
+   35,
+   35
+  ],
+  [
+   "Financial Conglomerates",
+   32,
+   0
+  ],
+  [
+   "IORP and Pensions",
+   31,
+   4
+  ],
+  [
+   "Governance",
+   30,
+   4
+  ],
+  [
+   "Counterparty Default Risk",
+   28,
+   2
+  ],
+  [
+   "PRIIPs",
+   26,
+   0
+  ],
+  [
+   "Disclosure",
+   25,
+   8
+  ],
+  [
+   "MCR",
+   20,
+   4
+  ],
+  [
+   "Taxonomy",
+   16,
+   0
+  ],
+  [
+   "PEPP",
+   14,
+   0
+  ],
+  [
+   "Sustainable Finance",
+   9,
+   1
+  ],
+  [
+   "Regulatory Changes",
+   1,
+   1
+  ]
+ ],
+ "by_method": [
+  [
+   "keywords + template_field + template_text",
+   569
+  ],
+  [
+   "template_field + template_text",
+   318
+  ],
+  [
+   "keywords + official_topic + regulation",
+   284
+  ],
+  [
+   "keywords + regulation",
+   251
+  ],
+  [
+   "regulation",
+   236
+  ],
+  [
+   "keywords + official_topic",
+   153
+  ],
+  [
+   "keywords + template_field",
+   85
+  ],
+  [
+   "official_topic",
+   84
+  ],
+  [
+   "keywords + template_text",
+   80
+  ],
+  [
+   "article_field + article_text + keywords",
+   76
+  ],
+  [
+   "template_field",
+   55
+  ],
+  [
+   "article_field + keywords",
+   50
+  ],
+  [
+   "official_topic + regulation",
+   45
+  ],
+  [
+   "keywords",
+   41
+  ],
+  [
+   "article_field + keywords + official_topic",
+   38
+  ],
+  [
+   "keywords + official_topic + validation_rule",
+   37
+  ],
+  [
+   "template_text",
+   36
+  ],
+  [
+   "(none)",
+   35
+  ],
+  [
+   "article_field + article_text + keywords + official_topic",
+   28
+  ],
+  [
+   "article_field + article_text",
+   27
+  ],
+  [
+   "article_field",
+   26
+  ],
+  [
+   "official_topic + regulation + template_field + template_text",
+   25
+  ],
+  [
+   "keywords + official_topic + regulation + template_field + template_text",
+   20
+  ],
+  [
+   "keywords + validation_rule",
+   20
+  ],
+  [
+   "keywords + regulation + template_field + template_text",
+   19
+  ],
+  [
+   "keywords + taxonomy_version",
+   15
+  ],
+  [
+   "keywords + official_topic + regulation + template_field",
+   15
+  ],
+  [
+   "article_text + keywords + official_topic",
+   14
+  ],
+  [
+   "keywords + official_topic + template_field + template_text",
+   13
+  ],
+  [
+   "regulation + template_field + template_text",
+   13
+  ],
+  [
+   "article_field + official_topic",
+   11
+  ],
+  [
+   "official_topic + regulation + template_field",
+   11
+  ],
+  [
+   "article_field + article_text + official_topic",
+   8
+  ],
+  [
+   "official_topic + template_field + template_text",
+   8
+  ],
+  [
+   "keywords + official_topic + regulation + template_text",
+   7
+  ],
+  [
+   "article_text + official_topic",
+   7
+  ],
+  [
+   "official_topic + regulation + template_text",
+   6
+  ],
+  [
+   "keywords + official_topic + template_field",
+   5
+  ],
+  [
+   "regulation + template_text",
+   5
+  ],
+  [
+   "article_field + article_text + keywords + template_field",
+   4
+  ],
+  [
+   "article_text",
+   3
+  ],
+  [
+   "regulation + template_field",
+   3
+  ],
+  [
+   "article_field + article_text + keywords + template_field + template_text",
+   3
+  ],
+  [
+   "keywords + official_topic + template_text",
+   3
+  ],
+  [
+   "article_field + keywords + official_topic + regulation",
+   2
+  ],
+  [
+   "article_text + keywords",
+   2
+  ],
+  [
+   "official_topic + template_field",
+   2
+  ],
+  [
+   "article_field + article_text + keywords + official_topic + template_field + template_text",
+   2
+  ],
+  [
+   "article_field + article_text + keywords + official_topic + regulation + template_field",
+   1
+  ],
+  [
+   "article_field + article_text + template_field",
+   1
+  ],
+  [
+   "article_field + keywords + official_topic + template_text",
+   1
+  ],
+  [
+   "article_field + article_text + keywords + official_topic + template_text",
+   1
+  ],
+  [
+   "article_field + article_text + keywords + regulation",
+   1
+  ],
+  [
+   "article_field + keywords + official_topic + regulation + template_field",
+   1
+  ],
+  [
+   "taxonomy_version",
+   1
+  ],
+  [
+   "article_field + keywords + official_topic + template_field + template_text",
+   1
+  ],
+  [
+   "article_field + official_topic + regulation",
+   1
+  ],
+  [
+   "official_topic + template_text",
+   1
+  ],
+  [
+   "keywords + regulation + template_text",
+   1
+  ],
+  [
+   "article_field + article_text + keywords + template_text",
+   1
+  ]
+ ]
+}

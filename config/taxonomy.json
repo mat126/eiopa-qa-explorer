@@ -1,0 +1,323 @@
+{
+  "version": "0.1.0",
+  "note": "First draft. Macro topics from PROJECT_CONTEXT.md section 7.3, plus 'reinsurance' and macro topics for the non-Solvency II frameworks present in the archive. 'generic' topics are never chosen as primary topic when a specific topic has enough evidence. 'parent': a sub-module macro topic (e.g. Market Risk) implies its parent (SCR).",
+  "pillars": [
+    "Pillar I",
+    "Pillar II",
+    "Pillar III",
+    "Cross-pillar",
+    "Not applicable",
+    "Undefined"
+  ],
+  "macro_topics": [
+    {
+      "id": "balance_sheet",
+      "label": "Balance Sheet",
+      "label_it": "Stato patrimoniale",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Assets",
+        "Liabilities",
+        "Valuation",
+        "Deferred taxes"
+      ]
+    },
+    {
+      "id": "investments",
+      "label": "Investments",
+      "label_it": "Investimenti",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "CIC",
+        "ISIN and identification codes",
+        "Funds and CIU",
+        "Look-through",
+        "Derivatives",
+        "Collateral and securities lending"
+      ]
+    },
+    {
+      "id": "technical_provisions",
+      "label": "Technical Provisions",
+      "label_it": "Riserve tecniche",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Best Estimate",
+        "Risk Margin",
+        "Recoverables",
+        "Contract boundaries",
+        "Lines of business",
+        "Claims triangles",
+        "Transitional measures"
+      ]
+    },
+    {
+      "id": "own_funds",
+      "label": "Own Funds",
+      "label_it": "Fondi propri",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Tiering",
+        "Eligibility",
+        "Ancillary Own Funds",
+        "Reconciliation reserve",
+        "Ring-fenced funds",
+        "Participations"
+      ]
+    },
+    {
+      "id": "scr",
+      "label": "SCR",
+      "label_it": "SCR",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Standard Formula",
+        "Internal Models",
+        "Operational risk",
+        "Loss-absorbing capacity",
+        "Simplifications",
+        "Undertaking-specific parameters"
+      ]
+    },
+    {
+      "id": "market_risk",
+      "label": "Market Risk",
+      "label_it": "Rischio di mercato",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Equity",
+        "Spread",
+        "Interest Rate",
+        "Currency",
+        "Property",
+        "Concentration"
+      ],
+      "parent": "scr"
+    },
+    {
+      "id": "underwriting_risk",
+      "label": "Underwriting Risk",
+      "label_it": "Rischio di sottoscrizione",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Life",
+        "Non-Life",
+        "Health",
+        "Catastrophe",
+        "Lapse"
+      ],
+      "parent": "scr"
+    },
+    {
+      "id": "counterparty_risk",
+      "label": "Counterparty Default Risk",
+      "label_it": "Rischio di inadempimento della controparte",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Type 1",
+        "Type 2"
+      ],
+      "parent": "scr"
+    },
+    {
+      "id": "mcr",
+      "label": "MCR",
+      "label_it": "MCR",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Calculation",
+        "Absolute Floor"
+      ]
+    },
+    {
+      "id": "group_solvency",
+      "label": "Group Solvency",
+      "label_it": "Solvibilità di gruppo",
+      "pillar": "Cross-pillar",
+      "subtopics": [
+        "Consolidation",
+        "Method 1",
+        "Method 2",
+        "Scope of the group",
+        "Intra-group transactions",
+        "Risk concentration"
+      ]
+    },
+    {
+      "id": "reinsurance",
+      "label": "Reinsurance",
+      "label_it": "Riassicurazione",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "Outgoing reinsurance",
+        "Facultative",
+        "Special purpose vehicles",
+        "Finite reinsurance"
+      ]
+    },
+    {
+      "id": "risk_free_rates",
+      "label": "Risk Free Rates",
+      "label_it": "Tassi privi di rischio",
+      "pillar": "Pillar I",
+      "subtopics": [
+        "VA",
+        "MA",
+        "Extrapolation",
+        "Credit and currency adjustment",
+        "LTG measures"
+      ]
+    },
+    {
+      "id": "reporting",
+      "label": "Reporting",
+      "label_it": "Reporting",
+      "pillar": "Pillar III",
+      "generic": true,
+      "subtopics": [
+        "QRT",
+        "Scope",
+        "Frequency",
+        "Financial stability reporting",
+        "Narrative reporting",
+        "Identifiers"
+      ]
+    },
+    {
+      "id": "disclosure",
+      "label": "Disclosure",
+      "label_it": "Informativa al pubblico",
+      "pillar": "Pillar III",
+      "generic": true,
+      "subtopics": [
+        "SFCR",
+        "Public Templates"
+      ]
+    },
+    {
+      "id": "governance",
+      "label": "Governance",
+      "label_it": "Governance",
+      "pillar": "Pillar II",
+      "subtopics": [
+        "ORSA",
+        "Risk Management",
+        "Key functions",
+        "Outsourcing",
+        "ICT governance"
+      ]
+    },
+    {
+      "id": "data_quality",
+      "label": "Data Quality",
+      "label_it": "Qualità dei dati",
+      "pillar": "Pillar III",
+      "subtopics": [
+        "Validations",
+        "Filing Rules"
+      ]
+    },
+    {
+      "id": "taxonomy_xbrl",
+      "label": "Taxonomy",
+      "label_it": "Tassonomia",
+      "pillar": "Pillar III",
+      "subtopics": [
+        "DPM",
+        "XBRL"
+      ]
+    },
+    {
+      "id": "regulatory_changes",
+      "label": "Regulatory Changes",
+      "label_it": "Modifiche normative",
+      "pillar": "Cross-pillar",
+      "subtopics": [
+        "Solvency II Review",
+        "Transition"
+      ]
+    },
+    {
+      "id": "dora",
+      "label": "ICT and Operational Resilience (DORA)",
+      "label_it": "ICT e resilienza operativa (DORA)",
+      "pillar": "Not applicable",
+      "subtopics": [
+        "ICT risk management",
+        "ICT third-party risk",
+        "Register of Information",
+        "ICT-related incidents",
+        "Resilience testing",
+        "Oversight of CTPPs"
+      ]
+    },
+    {
+      "id": "insurance_distribution",
+      "label": "Insurance Distribution (IDD)",
+      "label_it": "Distribuzione assicurativa (IDD)",
+      "pillar": "Not applicable",
+      "subtopics": [
+        "Scope and definitions",
+        "Registration",
+        "Conduct of business",
+        "POG",
+        "IBIPs",
+        "Conflicts of interest",
+        "IPID"
+      ]
+    },
+    {
+      "id": "priips",
+      "label": "PRIIPs",
+      "label_it": "PRIIPs",
+      "pillar": "Not applicable",
+      "subtopics": [
+        "KID"
+      ]
+    },
+    {
+      "id": "pepp",
+      "label": "PEPP",
+      "label_it": "PEPP",
+      "pillar": "Not applicable",
+      "subtopics": []
+    },
+    {
+      "id": "iorp_pensions",
+      "label": "IORP and Pensions",
+      "label_it": "IORP e previdenza",
+      "pillar": "Not applicable",
+      "subtopics": [
+        "Pensions reporting"
+      ]
+    },
+    {
+      "id": "financial_conglomerates",
+      "label": "Financial Conglomerates",
+      "label_it": "Conglomerati finanziari",
+      "pillar": "Not applicable",
+      "subtopics": [
+        "Risk concentration",
+        "Intra-group transactions"
+      ]
+    },
+    {
+      "id": "sustainable_finance",
+      "label": "Sustainable Finance",
+      "label_it": "Finanza sostenibile",
+      "pillar": "Not applicable",
+      "subtopics": [
+        "SFDR",
+        "Taxonomy Regulation"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "label_it": "Altro",
+      "pillar": "Undefined",
+      "generic": true,
+      "subtopics": []
+    }
+  ]
+}

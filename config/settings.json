@@ -1,0 +1,60 @@
+{
+  "pipeline_version": "0.1.0",
+  "classification_version": "0.1.0",
+  "source": {
+    "name": "EIOPA Q&A on regulation",
+    "download_url": "https://www.eiopa.europa.eu/sites/default/files/export_qa/eiopa-qa.xlsx?prefLang=en",
+    "search_url": "https://www.eiopa.europa.eu/search-qas_en",
+    "page_url": "https://www.eiopa.europa.eu/tools-and-data/qa-regulation_en",
+    "attribution": "Source: EIOPA - European Insurance and Occupational Pensions Authority, https://eiopa.europa.eu/",
+    "expected_columns": [
+      "Question ID",
+      "Submitted on",
+      "Answered on",
+      "Regulation Reference",
+      "QA Topic",
+      "Article",
+      "Template",
+      "Question",
+      "Background of the question",
+      "EIOPA Answer"
+    ]
+  },
+  "migration_2019": {
+    "description": "Answers dated in this window for questions submitted before 'submitted_before' look like a bulk migration into the current Q&A tool: the answer date is not treated as reliable.",
+    "answered_from": "2019-09-01",
+    "answered_to": "2019-11-30",
+    "submitted_before": "2019-01-01"
+  },
+  "classification": {
+    "combine": "noisy_or",
+    "weights": {
+      "official_topic": 0.95,
+      "official_topic_generic": 0.6,
+      "template_field": 0.9,
+      "template_text_question": 0.75,
+      "template_text_other": 0.55,
+      "keyword_per_term": 0.15,
+      "keyword_max": 0.45,
+      "article_field": 0.85,
+      "article_text_question": 0.6,
+      "validation_rule_detected": 0.8,
+      "taxonomy_version_detected": 0.7
+    },
+    "secondary_min_score": 0.5,
+    "review_below": 0.6
+  },
+  "search": {
+    "bm25": {
+      "k1": 1.5,
+      "b": 0.75,
+      "epsilon": 0.25
+    }
+  },
+  "export": {
+    "web_data_file": "web/assets/data/qa_data.js",
+    "processed_dir": "data/processed",
+    "history_dir": "data/history",
+    "reports_dir": "reports"
+  }
+}

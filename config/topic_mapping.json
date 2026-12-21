@@ -1,0 +1,506 @@
+{
+  "version": "0.1.0",
+  "note": "Official 'QA Topic' values (atomic, after splitting multi-topic cells) mapped to macro topics of taxonomy.json and optional subtopics. An empty macro list means the official topic carries no thematic evidence (e.g. 'Other').",
+  "topics": {
+    "Reporting Templates": {
+      "macros": [
+        "reporting"
+      ],
+      "subtopics": [
+        "QRT"
+      ]
+    },
+    "Solvency Capital Requirement (SCR)": {
+      "macros": [
+        "scr"
+      ]
+    },
+    "Other": {
+      "macros": []
+    },
+    "Risk Free Rate (RFR)": {
+      "macros": [
+        "risk_free_rates"
+      ]
+    },
+    "Technical Provisions (TPs)": {
+      "macros": [
+        "technical_provisions"
+      ]
+    },
+    "Validations": {
+      "macros": [
+        "data_quality"
+      ],
+      "subtopics": [
+        "Validations"
+      ]
+    },
+    "Disclosure Templates": {
+      "macros": [
+        "disclosure"
+      ],
+      "subtopics": [
+        "Public Templates"
+      ]
+    },
+    "Public Disclosure": {
+      "macros": [
+        "disclosure"
+      ],
+      "subtopics": [
+        "SFCR"
+      ]
+    },
+    "Narrative Reporting": {
+      "macros": [
+        "reporting"
+      ],
+      "subtopics": [
+        "Narrative reporting"
+      ]
+    },
+    "Own Funds (OF)": {
+      "macros": [
+        "own_funds"
+      ]
+    },
+    "Group Own funds": {
+      "macros": [
+        "group_solvency",
+        "own_funds"
+      ]
+    },
+    "Group Solvency Requirement": {
+      "macros": [
+        "group_solvency"
+      ]
+    },
+    "Scope of group": {
+      "macros": [
+        "group_solvency"
+      ],
+      "subtopics": [
+        "Scope of the group"
+      ]
+    },
+    "Intra-group transaction": {
+      "macros": [
+        "group_solvency"
+      ],
+      "subtopics": [
+        "Intra-group transactions"
+      ]
+    },
+    "Risk concentration": {
+      "macros": [
+        "group_solvency"
+      ],
+      "subtopics": [
+        "Risk concentration"
+      ]
+    },
+    "Financial Holding": {
+      "macros": [
+        "group_solvency"
+      ]
+    },
+    "Reinsurance": {
+      "macros": [
+        "reinsurance"
+      ]
+    },
+    "Valuation of Assets and Liabilities other than TPs": {
+      "macros": [
+        "balance_sheet"
+      ],
+      "subtopics": [
+        "Valuation"
+      ]
+    },
+    "Minimum Capital Requirement (MCR)": {
+      "macros": [
+        "mcr"
+      ]
+    },
+    "Internal Models (IMs)": {
+      "macros": [
+        "scr"
+      ],
+      "subtopics": [
+        "Internal Models"
+      ]
+    },
+    "Long Term Guarantees (LTGs)": {
+      "macros": [
+        "risk_free_rates"
+      ],
+      "subtopics": [
+        "LTG measures"
+      ]
+    },
+    "Financial Stability Reporting": {
+      "macros": [
+        "reporting"
+      ],
+      "subtopics": [
+        "Financial stability reporting"
+      ]
+    },
+    "Own Risk and Solvency Assessment (ORSA)": {
+      "macros": [
+        "governance"
+      ],
+      "subtopics": [
+        "ORSA"
+      ]
+    },
+    "System of governance": {
+      "macros": [
+        "governance"
+      ]
+    },
+    "Key Functions": {
+      "macros": [
+        "governance"
+      ],
+      "subtopics": [
+        "Key functions"
+      ]
+    },
+    "Outsourcing": {
+      "macros": [
+        "governance"
+      ],
+      "subtopics": [
+        "Outsourcing"
+      ]
+    },
+    "Information and Communication Technology (ICT)": {
+      "macros": [
+        "governance"
+      ],
+      "subtopics": [
+        "ICT governance"
+      ]
+    },
+    "Legal Entity Identifiers (LEIs)": {
+      "macros": [
+        "reporting"
+      ],
+      "subtopics": [
+        "Identifiers"
+      ]
+    },
+    "Captive": {
+      "macros": []
+    },
+    "Equivalence": {
+      "macros": []
+    },
+    "Right of Establishment": {
+      "macros": []
+    },
+    "Pensions Reporting": {
+      "macros": [
+        "iorp_pensions"
+      ],
+      "subtopics": [
+        "Pensions reporting"
+      ]
+    },
+    "Reporting by IORPs": {
+      "macros": [
+        "iorp_pensions"
+      ],
+      "subtopics": [
+        "Pensions reporting"
+      ]
+    },
+    "Reporting templates on risk concentrations and intra-group transactions for conglomerates (FICOD)": {
+      "macros": [
+        "financial_conglomerates"
+      ]
+    },
+    "Financial Conglomerates (FICOD)": {
+      "macros": [
+        "financial_conglomerates"
+      ]
+    },
+    "Other DORA topics": {
+      "macros": [
+        "dora"
+      ]
+    },
+    "ICT third-party risk management (DORA)": {
+      "macros": [
+        "dora"
+      ],
+      "subtopics": [
+        "ICT third-party risk"
+      ]
+    },
+    "Register of Information (DORA)": {
+      "macros": [
+        "dora"
+      ],
+      "subtopics": [
+        "Register of Information"
+      ]
+    },
+    "ICT risk management (DORA)": {
+      "macros": [
+        "dora"
+      ],
+      "subtopics": [
+        "ICT risk management"
+      ]
+    },
+    "Digital operational resilience testing (DORA)": {
+      "macros": [
+        "dora"
+      ],
+      "subtopics": [
+        "Resilience testing"
+      ]
+    },
+    "ICT-related incidents (DORA)": {
+      "macros": [
+        "dora"
+      ],
+      "subtopics": [
+        "ICT-related incidents"
+      ]
+    },
+    "Oversight framework of CTPPs (DORA)": {
+      "macros": [
+        "dora"
+      ],
+      "subtopics": [
+        "Oversight of CTPPs"
+      ]
+    },
+    "Packaged retail and insurance-based investment products (PRIIPs)": {
+      "macros": [
+        "priips"
+      ]
+    },
+    "Key information document (KID)": {
+      "macros": [
+        "priips"
+      ],
+      "subtopics": [
+        "KID"
+      ]
+    },
+    "Definitions (Art. 2 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Scope and definitions"
+      ]
+    },
+    "Scope (Art. 1 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Scope and definitions"
+      ]
+    },
+    "Registration (Art. 3 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Registration"
+      ]
+    },
+    "Freedom to provide services (Art. 4 and 5 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ]
+    },
+    "Freedom of establishment (Art. 6 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ]
+    },
+    "Competences of home and host Member States (Art. 7 - 9 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ]
+    },
+    "Professional requirements (Art. 10 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ]
+    },
+    "Complaints and Out-of-court redress (Art. 14 and Art. 15 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Conduct of business"
+      ]
+    },
+    "Principle to act in accordance with the best interest (Art. 17 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Conduct of business"
+      ]
+    },
+    "Transparency on conflicts of interest (Art. 19 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Conflicts of interest"
+      ]
+    },
+    "Demands and needs test (Art. 20 para. 1 subpara. 1 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Conduct of business"
+      ]
+    },
+    "Insurance product information document / IPID (Art. 20 para. 7 and 8 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "IPID"
+      ]
+    },
+    "Information provided by ancillary intermediaries, information exemptions and flexibility clause (Art. 21 and 22 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Conduct of business"
+      ]
+    },
+    "Cross-selling (Art. 24 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "Conduct of business"
+      ]
+    },
+    "Product oversight and governance arrangements (Art. 25 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "POG"
+      ]
+    },
+    "POG arrangements for distributors (Art. 25 para. 1 subpara. 6 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "POG"
+      ]
+    },
+    "Manufacturing insurance products (Art. 25 para. 1 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "POG"
+      ]
+    },
+    "IBIPs - Inducements - fees, commissions non-monetary benefits paid by third parties (Art. 29 para. 2 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "IBIPs",
+        "Conflicts of interest"
+      ]
+    },
+    "IBIPs - Information to customers (Art. 29 para. 1 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "IBIPs"
+      ]
+    },
+    "IBIPs - Suitability assessment (Art. 30 para. 1 IDD)": {
+      "macros": [
+        "insurance_distribution"
+      ],
+      "subtopics": [
+        "IBIPs"
+      ]
+    },
+    "General provisions (Art. 1 – 4 and 71 - 74 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Central public register (Art. 13 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Freedom to provide services and freedom of establishment (Art. 14 – 16 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Portability (Art. 17 – 21 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Distribution (Art. 22 – 25 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Disclosure (Art. 26 – 33, 35 - 39 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Advice (Art. 34 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Reporting (Art. 40 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Accumulation phase (Art. 41 – 47 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Consumer protection (Art. 48 – 51 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Switching (Art. 52 – 56 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    },
+    "Registration and deregistration (Art. 5 - 12 PEPP)": {
+      "macros": [
+        "pepp"
+      ]
+    }
+  }
+}
