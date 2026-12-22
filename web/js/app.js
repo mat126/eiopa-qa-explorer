@@ -90,21 +90,7 @@
     if (meta) document.getElementById("foot-source").textContent = meta.source.attribution;
   }
 
-  // ------------------------------------------------------------ theme
-  function initTheme() {
-    let theme = null;
-    try { theme = localStorage.getItem("qa_theme"); } catch (e) { /* ignore */ }
-    if (theme) document.documentElement.dataset.theme = theme;
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-      const dark = document.documentElement.dataset.theme
-        ? document.documentElement.dataset.theme === "dark"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const next = dark ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("qa_theme", next); } catch (e) { /* ignore */ }
-      route();
-    });
-  }
+
 
   // Height of the sticky header (with the notice), used by the sticky Explorer filters
   function trackHeaderHeight() {
@@ -119,7 +105,8 @@
   }
 
   function init() {
-    initTheme();
+    // light theme only (HDI colours); clear a dark theme saved by an earlier version
+    delete document.documentElement.dataset.theme;
     trackHeaderHeight();
     document.getElementById("lang-toggle").addEventListener("click", () => {
       root.I18N.setLang(root.I18N.getLang() === "it" ? "en" : "it");

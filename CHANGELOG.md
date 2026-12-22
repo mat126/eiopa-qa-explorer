@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Web app in the HDI corporate colours. Verde HDI is used for accents, titles and the first chart
+  series, and Verde Chiaro for the second; text is grigio antracite; the notice uses Rosso HDI,
+  which the guidelines reserve for warnings; the font is Arial. No logo, since the repository is
+  public. Light theme only (the guidelines have no dark variant): the theme button is removed.
+  The two chart colours were checked for colour-blind separation; their contrast with white is
+  below 3:1, which the legend, tooltips and table view compensate for.
+
 - `scripts/publish_local.ps1`: publishes the web app to a shared folder (page at the top level,
   app files in `Risorse/<tool>/`, swap through a temporary folder, nothing done if already
   published). Local launchers `*.local.cmd` are excluded from Git.
