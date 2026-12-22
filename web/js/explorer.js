@@ -86,6 +86,11 @@
       s.addEventListener("change", () => { state[key] = s.value; update(true); });
       return s;
     };
+    const monthSel = h("select", { "aria-label": t("f_month"), class: "month-select" },
+      h("option", { value: "", text: t("f_month_all") }),
+      Array.from({ length: 12 }, (_, i) => i + 1).map((m) =>
+        h("option", { value: m, selected: String(state.month) === String(m), text: root.I18N.monthName(m) })));
+    monthSel.addEventListener("change", () => { state.month = monthSel.value; update(true); });
     const toggle = (key, label) => {
       const cb = h("input", { type: "checkbox", checked: state[key] });
       cb.addEventListener("change", () => { state[key] = cb.checked; update(true); });
@@ -99,7 +104,7 @@
     return [
       h("div", { class: "facet" }, h("h3", { text: t("f_template") }), tpl, dl),
       h("div", { class: "facet" }, h("h3", { text: t("f_year") }),
-        h("div", { class: "range" }, yearSel("yearFrom", t("f_from")), yearSel("yearTo", t("f_to")))),
+        h("div", { class: "range" }, yearSel("yearFrom", t("f_from")), yearSel("yearTo", t("f_to"))), monthSel),
       h("div", { class: "facet" }, h("h3", { text: t("f_flags") }), official,
         toggle("hideRejected", t("f_hide_rejected")), toggle("review", t("f_review")), toggle("modified", t("f_modified"))),
     ];

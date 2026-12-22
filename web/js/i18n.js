@@ -27,6 +27,13 @@
       f_primary: "Primary topic only", f_subtopic: "Subtopic", f_template: "Template", f_template_ph: "e.g. S.06.02",
       f_pillar: "Pillar", f_scope: "Scope", f_status: "Status (detected)", f_applicability: "Applicability (derived)",
       f_year: "Year of answer", f_from: "from", f_to: "to", f_flags: "Other",
+      f_month: "Month of answer", f_month_all: "Any month",
+      dash_filter_year: "Year of answer", dash_filter_month: "Month of answer", dash_filter_all_years: "All years",
+      dash_filter_note: "Filters apply to the figures and charts (answer date). Changes and classification quality refer to the whole archive.",
+      dash_filter_empty: "No Q&A answered in this period.",
+      chart_month: "Q&As by month of answer, {year}", chart_year_month: "Q&As by year of answer, {month} only", col_month: "Month",
+      notice_auto_label: "Automatic classification.",
+      notice_auto: "Topics, status and applicability are assigned by rules, not by EIOPA, and may be wrong. Always check the original Q&A.",
       f_modified: "Modified since the first snapshot", f_review: "Classification to be reviewed",
       f_official_topic: "With official topic", f_no_official_topic: "Without official topic", f_hide_rejected: "Hide rejected Q&As",
       no_results: "No Q&A matches the search and the filters.",
@@ -85,6 +92,13 @@
       f_primary: "Solo argomento principale", f_subtopic: "Sottoargomento", f_template: "Template", f_template_ph: "es. S.06.02",
       f_pillar: "Pilastro", f_scope: "Ambito", f_status: "Stato (rilevato)", f_applicability: "Applicabilità (derivata)",
       f_year: "Anno di risposta", f_from: "da", f_to: "a", f_flags: "Altro",
+      f_month: "Mese di risposta", f_month_all: "Tutti i mesi",
+      dash_filter_year: "Anno di risposta", dash_filter_month: "Mese di risposta", dash_filter_all_years: "Tutti gli anni",
+      dash_filter_note: "I filtri valgono per numeri e grafici (data di risposta). Variazioni e qualità della classificazione si riferiscono all'intero archivio.",
+      dash_filter_empty: "Nessuna Q&A con risposta in questo periodo.",
+      chart_month: "Q&A per mese di risposta, {year}", chart_year_month: "Q&A per anno di risposta, solo {month}", col_month: "Mese",
+      notice_auto_label: "Classificazione automatica.",
+      notice_auto: "Argomenti, stato e applicabilità sono assegnati da regole, non da EIOPA, e possono essere errati. Verifica sempre la Q&A originale.",
       f_modified: "Modificate dal primo snapshot", f_review: "Classificazione da verificare",
       f_official_topic: "Con topic ufficiale", f_no_official_topic: "Senza topic ufficiale", f_hide_rejected: "Nascondi le Q&A respinte",
       no_results: "Nessuna Q&A corrisponde alla ricerca e ai filtri.",
@@ -140,8 +154,12 @@
     const [y, m, d] = iso.split("-");
     return lang === "it" ? `${d}/${m}/${y}` : iso;
   }
+  // Month name from the browser (1-12), e.g. "March" / "marzo", or "Mar" / "mar" with short=true
+  function monthName(m, short) {
+    return new Date(2000, m - 1, 1).toLocaleString(lang === "it" ? "it-IT" : "en-GB", { month: short ? "short" : "long" });
+  }
   function fmtNum(n) { return Number(n).toLocaleString(lang === "it" ? "it-IT" : "en-GB"); }
   function fmtPct(x) { return x == null ? "-" : (x * 100).toFixed(1).replace(".", lang === "it" ? "," : ".") + "%"; }
 
-  root.I18N = { t, setLang, getLang, fmtDate, fmtNum, fmtPct };
+  root.I18N = { t, setLang, getLang, fmtDate, fmtNum, fmtPct, monthName };
 })(window);

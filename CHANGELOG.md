@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Web app: year and month of answer filter the Dashboard (figures and charts; the period is kept
+  in the address and passed to the Explorer); month of answer in the Explorer filters; with a
+  year selected the time chart shows its months.
+- Web app: always-visible notice under the header: the classification is automatic and may be
+  wrong.
+
 - Automatic update: `.github/workflows/update.yml` (weekday mornings) and
   `scripts/update_from_source.py` (check, download, pipeline; the same command by hand).
 - GitHub Pages: `.github/workflows/pages.yml`; the page is marked `noindex` while publication is

@@ -5,10 +5,17 @@ external services (searches stay in the browser).
 
 ## Dashboard
 
+A notice under the header recalls that topics, status and applicability are assigned
+automatically and may be wrong.
+
 Headline numbers, distribution by regulation family and by primary topic, answers by year.
-Every number and bar opens the Explorer with the matching filter. In the yearly chart, the
-orange part of 2019 is the date of the bulk migration of the old Q&As, not the date of the
-answer. Each chart has a table view.
+**Year and month of answer** filter the numbers and the charts (the panels on changes and on
+classification quality always refer to the whole archive). With a year selected, the time
+chart shows its 12 months and highlights the chosen month; with only a month, it shows that
+month in every year. The period is kept in the address (`#dashboard?year=2025&month=3`).
+Every number and bar opens the Explorer with the matching filter and the same period. In the
+yearly chart, the orange part of 2019 is the date of the bulk migration of the old Q&As, not
+the date of the answer. Each chart has a table view.
 
 ## Explorer
 
@@ -18,6 +25,8 @@ answer. Each chart has a table view.
 - **Filters** combine with AND between groups and OR within a group. Counts are computed on
   the other active filters.
 - **Topic**: primary or secondary by default; tick "Primary topic only" to restrict.
+- **Year and month of answer**: a range of years and, optionally, one month (in every selected
+  year).
 - **Export CSV**: all the results of the current selection, with the attribution line.
 - The address bar keeps the search and the filters: a link can be shared.
 

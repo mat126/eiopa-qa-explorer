@@ -106,8 +106,21 @@
     });
   }
 
+  // Height of the sticky header (with the notice), used by the sticky Explorer filters
+  function trackHeaderHeight() {
+    const top = document.querySelector(".top");
+    const set = () => {
+      const sticky = getComputedStyle(top).position === "sticky";
+      document.documentElement.style.setProperty("--header-h", (sticky ? top.offsetHeight : 0) + "px");
+    };
+    set();
+    window.addEventListener("resize", set);
+    if (window.ResizeObserver) new ResizeObserver(set).observe(top);
+  }
+
   function init() {
     initTheme();
+    trackHeaderHeight();
     document.getElementById("lang-toggle").addEventListener("click", () => {
       root.I18N.setLang(root.I18N.getLang() === "it" ? "en" : "it");
       applyStaticText();
