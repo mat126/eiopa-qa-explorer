@@ -6,7 +6,11 @@
   `scripts/update_from_source.py` (check, download, pipeline; the same command by hand).
 - GitHub Pages: `.github/workflows/pages.yml`; the page is marked `noindex` while publication is
   being decided.
-- Tests: `tests/test_update.py` (update cycle against a local server).
+- HTTP 429/503 are retried after `Retry-After`; a refusal that persists ends the scheduled run
+  with a warning (exit code 4 of `update_from_source.py`).
+- `data/incoming/`: an export downloaded by hand and pushed there is processed by the same
+  workflow (`update_from_source.py --source`).
+- Tests: `tests/test_update.py` (update cycle, retries and local file against a local server).
 
 ## 0.2.1 - 2026-12-21 (block 2 closed)
 

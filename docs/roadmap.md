@@ -77,7 +77,7 @@ one has been used.
 | Scheduled check and download with GitHub Actions (`update.yml`, `update_from_source.py`) | Written and tested locally; first run on GitHub to verify |
 | Pipeline and tests run automatically; commit only for a new snapshot | Written |
 | Publication of the web app on GitHub Pages (`pages.yml`) | Written; demo, `noindex`, final publication to be decided |
-| Access to the EIOPA site from GitHub runners | To verify with a manual run |
+| Access to the EIOPA site from GitHub runners | First manual run refused (HTTP 429, 22/12): retries added; fallback via `data/incoming/` |
 | Internal publication (e.g. SharePoint), if the public site is not approved | To decide |
 
 ## Block 5 - AI enrichment (optional)

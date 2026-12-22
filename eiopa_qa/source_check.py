@@ -10,16 +10,55 @@ Q&A. The pipeline decides on the content (see :mod:`eiopa_qa.acquire`).
 from __future__ import annotations
 
 import json
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 HEADERS = ("Last-Modified", "ETag", "Content-Length", "Content-Type")
+USER_AGENT = "eiopa-qa-explorer (+https://github.com/mat126/eiopa-qa-explorer)"
+RETRY_STATUS = (429, 503)          # "too many requests", "unavailable": the server asks to wait
 
 
-def head(url: str, timeout: float = 30) -> dict:
-    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "eiopa-qa-explorer"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:      # uses the system proxy settings
+class SourceRefused(Exception):
+    """The server keeps answering 429/503 (or 403) after the retries."""
+
+
+def _wait_seconds(retry_after, attempt: int, cap: float) -> float:
+    """Seconds from a Retry-After header (seconds or HTTP date), else 30 s, 60 s, ..."""
+    if retry_after:
+        try:
+            return min(float(retry_after), cap)
+        except ValueError:
+            try:
+                delta = (parsedate_to_datetime(retry_after) - datetime.now(timezone.utc)).total_seconds()
+                return min(max(delta, 0), cap)
+            except (TypeError, ValueError):
+                pass
+    return min(30.0 * attempt, cap)
+
+
+def open_url(url: str, method: str = "GET", timeout: float = 60, attempts: int = 3,
+             max_wait: float = 120, sleep=time.sleep):
+    """``urlopen`` that honours Retry-After on 429/503 and raises SourceRefused if they persist."""
+    req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
+    for attempt in range(1, attempts + 1):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)      # uses the system proxy settings
+        except urllib.error.HTTPError as exc:
+            if exc.code == 403:
+                raise SourceRefused(f"HTTP 403 from {url}") from exc
+            if exc.code not in RETRY_STATUS:
+                raise
+            if attempt == attempts:
+                raise SourceRefused(f"HTTP {exc.code} from {url} after {attempts} attempts") from exc
+            sleep(_wait_seconds(exc.headers.get("Retry-After"), attempt, max_wait))
+
+
+def head(url: str, timeout: float = 30, **retry) -> dict:
+    with open_url(url, method="HEAD", timeout=timeout, **retry) as resp:
         return {h: resp.headers.get(h) for h in HEADERS} | {"status": resp.status, "final_url": resp.geturl()}
 
 
@@ -46,13 +85,13 @@ def compare(current: dict, previous: dict | None, latest_snapshot: dict | None) 
     return {"verdict": verdict, "reasons": reasons, "same": same}
 
 
-def check_source(url: str, raw_dir, save: bool = True, timeout: float = 30) -> dict:
+def check_source(url: str, raw_dir, save: bool = True, timeout: float = 30, **retry) -> dict:
     raw_dir = Path(raw_dir)
     state_path = raw_dir / "source_check.json"
     previous = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else None
     manifest_path = raw_dir / "manifest.json"
     snapshots = json.loads(manifest_path.read_text(encoding="utf-8"))["snapshots"] if manifest_path.exists() else []
-    current = head(url, timeout)
+    current = head(url, timeout, **retry)
     current["checked_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     result = compare(current, previous and previous.get("headers"), snapshots[-1] if snapshots else None)
     if save:

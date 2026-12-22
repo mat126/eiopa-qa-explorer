@@ -100,3 +100,81 @@ def test_unreachable_source(temp_repo, tmp_path, monkeypatch):
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     assert _run(temp_repo, "http://127.0.0.1:9/eiopa-qa.xlsx", out, "2026-12-01") == 3
     assert not out.exists()
+
+
+class _Flaky(http.server.BaseHTTPRequestHandler):
+    """Answers 429 to the first ``refusals`` requests, then 200."""
+    refusals = 0
+    seen = 0
+
+    def _answer(self, body=b""):
+        type(self).seen += 1
+        if type(self).seen <= type(self).refusals:
+            self.send_response(429)
+            self.send_header("Retry-After", "0")
+            self.end_headers()
+            return
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if self.command == "GET":
+            self.wfile.write(body)
+
+    def do_HEAD(self):
+        self._answer()
+
+    def do_GET(self):
+        self._answer(b"data")
+
+    def log_message(self, *args):
+        pass
+
+
+@pytest.fixture
+def flaky(monkeypatch):
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
+    monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Flaky)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_address[1]}/eiopa-qa.xlsx"
+    httpd.shutdown()
+
+
+def test_retry_after_429(flaky):
+    from eiopa_qa.source_check import SourceRefused, open_url
+    waits = []
+    _Flaky.refusals, _Flaky.seen = 2, 0
+    with open_url(flaky, sleep=waits.append) as resp:              # 429, 429, then 200
+        assert resp.status == 200
+    assert waits == [0.0, 0.0]                                      # Retry-After: 0 honoured
+    _Flaky.refusals, _Flaky.seen = 5, 0
+    with pytest.raises(SourceRefused):
+        open_url(flaky, sleep=waits.append)
+
+
+def test_wait_without_retry_after():
+    from eiopa_qa.source_check import _wait_seconds
+    assert _wait_seconds(None, 1, 120) == 30
+    assert _wait_seconds("600", 1, 120) == 120
+    assert _wait_seconds("not a date", 2, 120) == 60
+
+
+def test_refused_source_exit_code(flaky, temp_repo, tmp_path, monkeypatch):
+    out = tmp_path / "gh_output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    _Flaky.refusals, _Flaky.seen = 10, 0
+    assert _run(temp_repo, flaky, out, "2026-12-01") == 4
+    assert not out.exists()
+
+
+def test_local_source_file(temp_repo, fixture_path, tmp_path, monkeypatch):
+    out = tmp_path / "gh_output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    args = ["--repo-dir", str(temp_repo), "--source", str(fixture_path), "--no-evaluation"]
+    assert update.main(args + ["--acquired-on", "2026-12-01"]) == 0
+    assert _outputs(out)["new_snapshot"] == "true"
+    assert not (temp_repo / "data/raw/source_check.json").exists()   # no request to the site
+    out.unlink()
+    assert update.main(args + ["--acquired-on", "2026-12-02"]) == 0
+    assert _outputs(out)["new_snapshot"] == "false"

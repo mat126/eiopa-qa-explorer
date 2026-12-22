@@ -11,8 +11,20 @@ from Actions -> Update from EIOPA -> Run workflow (tick *force* to download in a
 3. for a new snapshot only: runs the tests, commits `data/`, `reports/` and `web/` as
    `github-actions[bot]`, and publishes the web app with `pages.yml`.
 
-A failed check, download or pipeline run makes the workflow fail, and GitHub sends an email to
-the repository owner. Nothing is committed in that case.
+Requests answered with HTTP 429 or 503 are retried after the wait the server asks for
+(`Retry-After`, at most 2 minutes, 3 attempts). If the site still refuses (or answers 403), the
+run ends with a warning and changes nothing: GitHub's servers share addresses, and the EIOPA
+site may limit them. In that case use the incoming folder (below).
+
+Any other failed check, download or pipeline run makes the workflow fail, and GitHub sends an
+email to the repository owner. Nothing is committed in that case.
+
+### File downloaded by hand (`data/incoming/`)
+
+Put the downloaded export in `data/incoming/` (one `.xlsx`, any name) and push it, or upload it
+on GitHub with *Add file -> Upload files*. The workflow starts on that push, runs the pipeline
+and the tests on the file, and commits the new snapshot (the file moves to `data/raw/`); a file
+with no new Q&As is removed. No Python or Git is needed on the computer that downloads the file.
 
 In a public repository GitHub disables scheduled workflows after 60 days without activity: if
 nothing has been committed for 45 days, the workflow commits the source check to keep the
