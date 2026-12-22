@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `scripts/publish_local.ps1`: publishes the web app to a shared folder (page at the top level,
+  app files in `Risorse/<tool>/`, swap through a temporary folder, nothing done if already
+  published). Local launchers `*.local.cmd` are excluded from Git.
+
 - Web app: year and month of answer filter the Dashboard (figures and charts; the period is kept
   in the address and passed to the Explorer); month of answer in the Explorer filters; with a
   year selected the time chart shows its months.

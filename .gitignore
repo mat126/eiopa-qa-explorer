@@ -19,4 +19,9 @@ data/processed/qa_records.xlsx
 repository.txt
 repository_web.txt
 struttura.txt
+
+# Internal project document (kept outside the public repository)
 PROJECT_CONTEXT.md
+
+# Local launchers with internal paths (kept outside the public repository)
+*.local.cmd

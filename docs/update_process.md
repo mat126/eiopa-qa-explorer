@@ -40,7 +40,27 @@ automatic update. To enable it: Settings -> Pages -> Source: GitHub Actions. To 
 down: Settings -> Pages -> Unpublish site, and delete the workflow. The page asks search engines
 not to index it (`noindex`) while publication is being decided.
 
-## Manual update
+## Publishing to a shared folder
+
+`scripts/publish_local.ps1` publishes the web app to a folder (for example a network share), with
+the page at the top level and the app files in a subfolder:
+
+    <Destination>\
+        EIOPA QA Explorer.html      the page to open
+        Risorse\eiopa-qa-explorer\ css, js, assets, published.json
+
+It runs `git pull` (fast-forward only), copies `web/` through a temporary folder so that nobody
+opens a half-copied version, and writes the page with its relative paths pointing to the
+subfolder. If the commit is the one already published, it does nothing (`-Force` to publish
+anyway, `-NoPull` to skip the pull). It works with Windows PowerShell 5.1 and PowerShell 7:
+
+    powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_local.ps1 `
+        -Destination "\\server\share\folder" -Tool eiopa-qa-explorer -Page "EIOPA QA Explorer.html"
+
+Keep the command with the real destination in a local launcher named `*.local.cmd`: these files
+are excluded from Git, so internal paths stay out of the public repository.
+
+
 
 0. Optional: `python scripts/check_source.py` tells whether the export has changed since the last
    check (exit code 0 = probably new, 1 = probably unchanged, 2 = cannot tell). It is only a hint.
