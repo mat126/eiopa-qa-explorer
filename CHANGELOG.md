@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Automatic update: `.github/workflows/update.yml` (weekday mornings) and
+  `scripts/update_from_source.py` (check, download, pipeline; the same command by hand).
+- GitHub Pages: `.github/workflows/pages.yml`; the page is marked `noindex` while publication is
+  being decided.
+- Tests: `tests/test_update.py` (update cycle against a local server).
+
 ## 0.2.1 - 2026-12-21 (block 2 closed)
 
 Pipeline and classification unchanged (versions 0.2.0): the outputs of 0.2.0 stay valid.

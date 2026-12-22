@@ -8,7 +8,7 @@ versions: each block is released when its checks pass.
 | 1. First release | Acquisition, normalisation, status, extraction, classification, monitoring, exports, web app | Done (0.1.0) |
 | 2. Validation | Annotation guide, evaluation tools, manual validation set, rules revised on the dev split | Done (0.2.1); two open points carried over |
 | 3. Semantic search and RAG export | Embeddings, related Q&As, natural-language search, export for RAG QRT | Planned |
-| 4. Automation | Scheduled download, update and publication | Planned |
+| 4. Automation | Scheduled download, update and publication | In progress: workflows written, first runs on GitHub to verify |
 | 5. AI enrichment | Titles, summaries and translations with an approved AI service | Optional |
 
 ## Block 1 - First release (done)
@@ -70,11 +70,15 @@ one has been used.
 - Export for RAG QRT: one chunk per Q&A, with template and cell codes in the format of
   `qrt_rag.codes`, so the two projects can be joined on template + cell.
 
-## Block 4 - Automation (planned)
+## Block 4 - Automation (in progress)
 
-- Scheduled check and download (e.g. GitHub Actions), using `check_source.py`.
-- Automatic run of the pipeline, publication only when every critical check passes.
-- Publication of the web app (e.g. GitHub Pages or a static Hugging Face Space).
+| Item | Status |
+|---|---|
+| Scheduled check and download with GitHub Actions (`update.yml`, `update_from_source.py`) | Written and tested locally; first run on GitHub to verify |
+| Pipeline and tests run automatically; commit only for a new snapshot | Written |
+| Publication of the web app on GitHub Pages (`pages.yml`) | Written; demo, `noindex`, final publication to be decided |
+| Access to the EIOPA site from GitHub runners | To verify with a manual run |
+| Internal publication (e.g. SharePoint), if the public site is not approved | To decide |
 
 ## Block 5 - AI enrichment (optional)
 

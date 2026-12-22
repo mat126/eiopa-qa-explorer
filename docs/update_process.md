@@ -1,6 +1,34 @@
 # Update process
 
-Block 1 works with a file downloaded manually. Automatic download and scheduling are block 4.
+## Automatic update (GitHub Actions)
+
+`.github/workflows/update.yml` runs on weekday mornings (06:17 UTC) and can be started by hand
+from Actions -> Update from EIOPA -> Run workflow (tick *force* to download in any case). It:
+
+1. checks the export headers (`check_source`) and downloads the file only if ETag or
+   Last-Modified changed (an equal size alone is not enough);
+2. runs the pipeline, which ignores a file with the same Q&As;
+3. for a new snapshot only: runs the tests, commits `data/`, `reports/` and `web/` as
+   `github-actions[bot]`, and publishes the web app with `pages.yml`.
+
+A failed check, download or pipeline run makes the workflow fail, and GitHub sends an email to
+the repository owner. Nothing is committed in that case.
+
+In a public repository GitHub disables scheduled workflows after 60 days without activity: if
+nothing has been committed for 45 days, the workflow commits the source check to keep the
+schedule active. If it is disabled anyway, enable it again from the Actions tab.
+
+The same steps can be run by hand: `python scripts/update_from_source.py` (add `--force` to
+download even if the headers look unchanged).
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` publishes `web/` when it changes on `main`, by hand, and after an
+automatic update. To enable it: Settings -> Pages -> Source: GitHub Actions. To take the site
+down: Settings -> Pages -> Unpublish site, and delete the workflow. The page asks search engines
+not to index it (`noindex`) while publication is being decided.
+
+## Manual update
 
 0. Optional: `python scripts/check_source.py` tells whether the export has changed since the last
    check (exit code 0 = probably new, 1 = probably unchanged, 2 = cannot tell). It is only a hint.
@@ -12,6 +40,8 @@ Block 1 works with a file downloaded manually. Automatic download and scheduling
 4. Open `web/index.html` and check the Monitor.
 5. Commit `data/raw/`, `data/history/`, `data/processed/state.json`, `data/processed/run_summary.json`,
    `reports/` and `web/assets/data/qa_data.js`.
+
+Before a manual run, pull the commits made by the automatic update (`git pull`).
 
 ## What the pipeline does
 
