@@ -27,12 +27,16 @@ param(
     [Parameter(Mandatory = $true)] [string] $Destination,
     [string] $Tool = "eiopa-qa-explorer",
     [string] $Page = "EIOPA QA Explorer.html",
-    [string] $RepoDir = (Split-Path -Parent $PSScriptRoot),
+    [string] $RepoDir = "",
     [switch] $NoPull,
     [switch] $Force
 )
 
 $ErrorActionPreference = "Stop"
+# Windows PowerShell 5.1 leaves $PSScriptRoot empty inside param(): resolve the default here
+if (-not $RepoDir) { $RepoDir = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path) }
+# ProviderPath: plain path (\\server\share\...), not "Microsoft.PowerShell.Core\FileSystem::..." as on UNC paths
+$RepoDir = (Resolve-Path -LiteralPath $RepoDir).ProviderPath
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
 function Write-Step([string] $msg) { Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $msg) }
@@ -46,13 +50,16 @@ if ($Page -match '[&#%]') { throw "Avoid & # % in the page name: '$Page'" }
 
 # ------------------------------------------------------------------ 1. git pull
 if (-not $NoPull) {
-    $branch = (& git -C $RepoDir rev-parse --abbrev-ref HEAD).Trim()
+    $branch = & git -C $RepoDir rev-parse --abbrev-ref HEAD
+    if ($LASTEXITCODE -ne 0 -or -not $branch) { throw "git cannot read the repository in $RepoDir" }
+    $branch = "$branch".Trim()
     Write-Step "git pull origin $branch"
     & git -C $RepoDir pull --ff-only origin $branch
     if ($LASTEXITCODE -ne 0) { throw "git pull failed: resolve it in the repository, then run again" }
 }
-$commit = (& git -C $RepoDir rev-parse HEAD).Trim()
-if ($LASTEXITCODE -ne 0) { throw "git rev-parse failed" }
+$commit = & git -C $RepoDir rev-parse HEAD
+if ($LASTEXITCODE -ne 0 -or -not $commit) { throw "git cannot read the repository in $RepoDir" }
+$commit = "$commit".Trim()
 
 $resources = Join-Path $Destination "Risorse"
 $target = Join-Path $resources $Tool
