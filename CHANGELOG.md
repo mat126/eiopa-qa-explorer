@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `scripts/publish_local.ps1 -Links "Label|file.html;..."`: buttons in the toolbar to other pages
+  of the same shared folder (a readme, another tool), written at the `shared-links` placeholder of
+  `web/index.html`. Without `-Links`, as on GitHub, the page has no such buttons.
+
 - Web app in the HDI corporate colours. Verde HDI is used for accents, titles and the first chart
   series, and Verde Chiaro for the second; text is grigio antracite; the notice uses Rosso HDI,
   which the guidelines reserve for warnings; the font is Arial. No logo, since the repository is
