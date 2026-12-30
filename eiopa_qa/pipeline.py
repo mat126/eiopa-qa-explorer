@@ -20,6 +20,7 @@ from .compare import compare_snapshots, update_state
 from .config import load_config
 from .evaluation import heldout_official, template_agreement
 from .export import read_json, write_json, write_processed, write_report, write_web_data
+from .news import write_news
 from .extract import Extractor
 from .ids import assign_record_keys, build_id_index
 from .normalize import content_fingerprint, normalize_records, read_source
@@ -252,6 +253,7 @@ def run_pipeline(source, repo_dir=".", *, config_dir=None, acquired_on=None, sou
         "evaluation": evaluation,
     }
     write_web_data(web_data_path, records, meta)
+    write_news(web_data_path)
     report_name = f"update_report_{snap['acquired_on']}_{snap['sha256'][:8]}.md"
     report_path = write_report(reports_dir / report_name, summary)
     summary["outputs"] = {**paths, "web_data": str(web_data_path), "report": report_path}
