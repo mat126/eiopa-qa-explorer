@@ -13,8 +13,12 @@ from Actions -> Update from EIOPA -> Run workflow (tick *force* to download in a
 
 Requests answered with HTTP 429 or 503 are retried after the wait the server asks for
 (`Retry-After`, at most 2 minutes, 3 attempts). If the site still refuses (or answers 403), the
-run ends with a warning and changes nothing: GitHub's servers share addresses, and the EIOPA
-site may limit them. In that case use the incoming folder (below).
+run fails and changes nothing: GitHub's servers share addresses, and the EIOPA site may limit
+them. The failure is deliberate, so that the email from GitHub says the data was not updated
+(from 25 to 30 December 2026 every scheduled run at 07:17 was refused, while a run started by
+hand on 30 December at 08:31 went through). In that case, first run the workflow again by hand
+(Actions → Update from EIOPA → Run workflow); if it is refused again, use the incoming folder
+(below).
 
 Any other failed check, download or pipeline run makes the workflow fail, and GitHub sends an
 email to the repository owner. Nothing is committed in that case.

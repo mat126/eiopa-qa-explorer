@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `pyproject.toml`: licence as an SPDX string (`license = "MIT"`, `license-files`), setuptools
+  77 or later. The table form `{text = "MIT"}` is deprecated and setuptools stops accepting it
+  from 18 February 2027, which would break the installs in the workflows.
+
+- Update workflow: when the EIOPA site refuses the download (HTTP 429/503/403 after the retries),
+  the run now fails, so that GitHub sends an email, instead of ending green with a warning that
+  could be read as "up to date". All scheduled runs from 25 to 30 December 2026 were refused; a
+  run started by hand on 30 December went through, so the message suggests that first.
+
 - `scripts/publish_local.ps1 -Links "Label|file.html;..."`: buttons in the toolbar to other pages
   of the same shared folder (a readme, another tool), written at the `shared-links` placeholder of
   `web/index.html`. Without `-Links`, as on GitHub, the page has no such buttons.
